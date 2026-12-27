@@ -9,8 +9,6 @@ import os
 from pathlib import Path
 import sys
 
-_VERIFIED = {}
-
 
 def catalog():
     return json.loads(Path(__file__).with_name("model-catalog.json").read_text())["models"]
@@ -42,10 +40,8 @@ def verify(root, model):
                 raise RuntimeError("model_file_missing_or_wrong_size:" + name) from None
             values.append((name, s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns))
         return tuple(values)
-    key = (str(root.resolve()), json.dumps(model["files"], sort_keys=True))
+    # Equal-size rewrites can share timestamps. Never skip a digest based on metadata.
     before = fingerprint()
-    if _VERIFIED.get(key) == before:
-        return str(root)
     for name, expected in model["files"].items():
         path = root / name
         if not path.is_file() or path.stat().st_size != expected["size"]:
@@ -60,7 +56,6 @@ def verify(root, model):
             raise RuntimeError("model_file_digest_mismatch:" + name)
     if fingerprint() != before:
         raise RuntimeError("model_changed_during_verification")
-    _VERIFIED[key] = before
     return str(root)
 
 

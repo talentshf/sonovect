@@ -12,6 +12,28 @@ from sonovect.config import Settings
 
 
 class SetupTests(unittest.TestCase):
+    def test_verify_rechecks_content_with_unchanged_metadata(self):
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            path = root / 'w'
+            path.write_bytes(b'original')
+            model = {'files': {'w': {'size': 8, 'algorithm': 'sha256',
+                                     'digest': hashlib.sha256(b'original').hexdigest()}}}
+            self.assertEqual(verify(root, model), str(root))
+            before = path.stat()
+            path.write_bytes(b'modified')
+            self.assertEqual(path.read_bytes(), b'modified')
+
+            # Simulate two writes in the same filesystem timestamp tick.
+            original_stat = Path.stat
+
+            def same_metadata(target, *args, **kwargs):
+                return before if target == path else original_stat(target, *args, **kwargs)
+
+            with patch.object(Path, 'stat', same_metadata):
+                with self.assertRaisesRegex(RuntimeError, '^model_file_digest_mismatch:w$'):
+                    verify(root, model)
+
     def test_verified_sdk_cache_needs_no_network(self):
         with TemporaryDirectory() as tmp:
             root=Path(tmp);cache=root/'models/iic/test';cache.mkdir(parents=True)
