@@ -1,7 +1,7 @@
 {
   "reviewed": "2026-12-27",
-  "reviewed_utc": "2026-12-27T12:47:13.489705+00:00",
-  "review_scope": "Reviewed current Debian tracker tables and notes against the pinned source versions. See docs/security/advisory-review-20261227.md. Not an image scan or library fix.",
+  "reviewed_utc": "2026-12-27T23:40:27.056041+00:00",
+  "review_scope": "Rechecked both gcc-14 advisories against the pinned version and file service boundary; eight unchanged records retain the 2026-12-27 12:47 UTC review. See docs/security/advisory-review-20261227.md. Not a new image scan or library fix.",
   "records": {
     "CVE-2010-4756": {
       "source": "glibc",
@@ -54,13 +54,13 @@
     "CVE-2026-115456": {
       "source": "gcc-14",
       "source_version": "14.2.0-19",
-      "semantic_sha256": "e9929cf9b8edcb074ee696101aea717d43bb3e3d7bf9eb04ad4fc6fe950cb48c",
+      "semantic_sha256": "125d0bbe8ea57a02b9154cc5c3da8ee725f1e0b6a78f35af46adc9f72afbe03a",
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-115456"
     },
     "CVE-2026-125709": {
       "source": "gcc-14",
       "source_version": "14.2.0-19",
-      "semantic_sha256": "ec4391eef837d31a9be74317e361455aece141b485042ed6a177ae45d7634a75",
+      "semantic_sha256": "c194fcc5d6b538ea254a7dbe1e4bb23ef96187e9f11b857299cad5a5cfc8d158",
       "url": "https://security-tracker.debian.org/tracker/CVE-2026-125709"
     }
   }

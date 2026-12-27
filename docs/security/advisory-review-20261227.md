@@ -18,3 +18,26 @@ The [retained tracker baseline](retained-advisories.json) has ten entries. Seven
 Debian still marks gcc-14 14.2.0-19 vulnerable for [numeric parsing](https://security-tracker.debian.org/tracker/CVE-2026-115456) and [failed stream writes](https://security-tracker.debian.org/tracker/CVE-2026-125709). The latter is a new MEDIUM limitation, not a library repair. Repeated failed byte writes in C++ may cause memory corruption or denial of service. The supported API selects neither an arbitrary native output stream nor an output destination. Keep bounded service-owned storage with headroom and stop writes on capacity or I/O errors. Both decisions require the exact libstdc++ binary and the restricted non-root, no-privileges, no-shell/compiler profile. This does not establish unreachability inside every wheel, codec, custom plugin or out-of-scope native tool. Reassess before changing the binary, storage contract or exposed operations.
 
 中文：本次按实际版本、功能是否编入、运行边界分开复核。安全更新不代表扫描零命中。十项保留限制中新增一项 C++ 文件流写入失败风险，未声称库已修复。镜像逐角色检查、主机安全、模型推理和设备验收分别取证。
+
+## gcc-14 follow-up · 2026-12-27 23:40 UTC
+
+Only the two gcc-14 pages changed. Debian lists unstable fixes for CVE-2026-115456
+and CVE-2026-125709 at 14.4.0-4 and 14.4.0-6 respectively. Neither applies to
+the pinned trixie 14.2.0-19. Both findings remain open; `no-dsa` is not a fix.
+
+* **Parsing:** the authenticated file API bounds uploads and validates structured
+  options (`sonovect/api.py`, `sonovect/models.py`). It does not expose a native
+  buffer range for `std::from_chars`. Native decoders still process caller data.
+* **Writes:** the service assigns job paths and temporary files (`sonovect/store.py`,
+  `sonovect/media.py`). Callers cannot select a local C++ stream or direct repeated
+  writes after failure. Storage headroom and stopping on I/O failure remain required.
+
+Replaying the two [audit rules](../../scripts/check_os_audit.py) against retained
+image facts confirmed the pinned library and restricted profile. Neither rule
+accepted a changed library, root UID, disabled privilege protection or compiler
+headers. Keep both service-boundary decisions, not a general exemption for native
+code. The other eight tracker entries matched their previous review.
+
+中文：Debian 的两个修复版本均不适用于当前固定版本。文件接口限制上传、校验参数，
+由服务分配本地路径；不能据此排除解码库内部风险。复验原镜像记录后保留两项限制，
+仍要求存储有余量、写入失败时停止。其余八项公告未变。
