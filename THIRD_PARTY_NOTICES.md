@@ -48,7 +48,7 @@ libraries and tools. Runtime inventories and scan coverage are described in the
 
 `MIT/ast-finetuned-audioset-10-10-0.4593`, revision `f826b80d28226b62986cc218e5cec390b1096902`, is offered under BSD-3-Clause by its upstream model card. Selected weights are downloaded separately; no weights or benchmark audio are bundled in source packages. See the fixed catalog and [upstream model card](https://huggingface.co/MIT/ast-finetuned-audioset-10-10-0.4593). Labels/scores have the limitations documented in configuration.
 
-The maintained library build includes exact-source glibc 2.43-7, SQLite 3.54.1-2 and the pinned upstream negative-length CRC patch to zlib 1.3.1. Modified corresponding source archives, packaging changes, build inventory and recipes remain inside each image at `/usr/local/share/sonovect-os-security/`. Container distribution must retain the applicable LGPL/GPL/BSD/zlib notices and source obligations. Build stages include development tools that are excluded from the immutable runtime.
+The maintained library build includes exact-source glibc 2.44-7, SQLite 3.55.0-1 without FTS5, xz-utils 5.8.5-2, libseccomp 2.6.2-2, OpenSSL 3.5.10 with the listed official fixes and Debian security sources for zlib 1.3.1. Modified corresponding source archives, packaging changes, build inventory and recipes remain inside each image at `/usr/local/share/sonovect-os-security/`. Container distribution must retain the applicable LGPL/GPL/BSD/zlib notices and source obligations. Build stages include development tools that are excluded from the immutable runtime.
 
 
 ## Experimental emotion2vec+ base weights

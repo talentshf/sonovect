@@ -33,6 +33,11 @@ def policy_disposition(item, package, facts):
                  and all(key in evidence.get('modules', {}) and not evidence['modules'][key] for key in proof.get('modules', [])))
         if 'sqlite_zipfile' in proof.get('modules', []):
             valid = valid and evidence.get('sqlite_zipfile_export') is False
+        if 'econf' in proof.get('modules', []):
+            valid = valid and evidence.get('pam_econf_linked') is False
+    elif kind == 'fts5-disabled':
+        profile = evidence.get('sqlite_fts5', {})
+        valid = all(profile.get(key) is False for key in ('compiled', 'registered', 'usable'))
     elif kind == 'compiler-header':
         valid = evidence.get('compiler_headers_present') is False
     elif kind == 'compiler-template-boundary':
@@ -40,7 +45,7 @@ def policy_disposition(item, package, facts):
         valid = (evidence.get('compiler_headers_present') is False
                  and all(profile.get(key) == [] for key in ('parallel_algorithm_exports', 'vector_bool_exports', 'bitset_exports'))
                  and evidence.get('libraries', {}).get('libstdc++.so.6', {}).get('sha256') == proof['library_sha256'])
-    elif kind == 'cpp-parser-service-boundary':
+    elif kind in ('cpp-parser-service-boundary', 'cpp-stream-service-boundary'):
         commands = evidence.get('commands', {})
         valid = (evidence.get('uid') == 10001 and evidence.get('effective_capabilities') == '0000000000000000'
                  and evidence.get('no_new_privileges') == '1' and facts.get('setid_paths') == []

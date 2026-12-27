@@ -27,7 +27,7 @@ server = ["fastapi>=0.150,<1", "starlette>=1.9,<2", "python-multipart>=0.0.32,<1
 mcp = ["mcp>=2.3,<3", "opentelemetry-api>=1.45.2,<2"]
 wyoming = ["wyoming==1.11.0"]
 stream-client = ["websockets>=15,<17"]
-funasr = ["funasr==1.4.16", "torch==2.14.1", "torchaudio==2.11.0", "transformers==5.20.2", "modelscope==1.40.2"]
+funasr = ["funasr==1.4.16", "torch==2.14.1", "torchaudio==2.11.0", "transformers==5.25.0", "modelscope==1.40.2"]
 evaluation = ["rapidfuzz>=3.14,<4"]
 test = ["openai>=2,<4", "websockets>=15,<17", "wyoming==1.11.0", "rapidfuzz>=3.14,<4", "jsonschema>=4,<5", "numpy>=1.26,<3", "scipy>=1.14,<2", "librosa==1.0.0", "soxr>=1.1,<2"]
 

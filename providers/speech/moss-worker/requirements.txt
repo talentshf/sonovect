@@ -1,4 +1,4 @@
-transformers==5.20.2
+transformers==5.25.0
 accelerate==1.15.0
 numpy==2.5.4
 soundfile==0.14.0

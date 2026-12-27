@@ -111,17 +111,47 @@ def aligned_new_probe():
     return {'oversized_cases': len(probes), 'all_rejected': all(results), 'ordinary_allocation_valid': valid}
 
 
+def sqlite_fts5_probe():
+    with sqlite3.connect(':memory:') as conn:
+        compiled = bool(conn.execute("SELECT sqlite_compileoption_used('ENABLE_FTS5')").fetchone()[0])
+        registered = any(row[0] == 'fts5' for row in conn.execute('PRAGMA module_list'))
+        try:
+            conn.execute('CREATE VIRTUAL TABLE probe USING fts5(value)')
+        except sqlite3.OperationalError as error:
+            if str(error) != 'no such module: fts5':
+                raise
+            usable = False
+        else:
+            usable = True
+        return dict(compiled=compiled, registered=registered, usable=usable)
+
+
+def pam_econf_linked():
+    paths = [p for p in Path('/usr/lib').rglob('*.so*') if p.is_file() and
+             (p.name.startswith('libpam.so') or p.name.startswith('pam_'))]
+    if not paths:
+        raise RuntimeError('PAM inventory missing')
+    return any(b'libeconf.so' in p.read_bytes() for p in paths)
+
+
 def collect():
     commands = ('bash', 'sh', 'dash', 'perl', 'ldd', 'grep', 'egrep', 'fgrep', 'diff', 'diff3', 'cmp', 'sdiff',
                 'tar', 'rmt', 'chown', 'chgrp', 'sort', 'uniq', 'unexpand',
                 'login', 'su', 'chfn', 'chsh', 'sulogin', 'init', 'apt-key', 'getfacl', 'setfacl', 'chacl', 'getfattr', 'setfattr',
                 'bzip2recover', 'nscd', 'systemd-oomd', 'systemd-journald',
                 'newuidmap', 'newgidmap', 'pod2text', 'gcc', 'g++', 'apt', 'apt-get', 'apt-cache', 'openssl', 'dpkg-source')
-    modules = {'file_temp': [], 'pod_text': [], 'nscd': [], 'systemd_programs': [], 'pam_userdb': [], 'sqlite_zipfile': [], 'apt_methods': [], 'apt_libraries': [], 'dpkg_source': []}
+    modules = {'file_path': [], 'meta_yaml': [], 'module_load': [], 'net_ftp': [], 'econf': [], 'file_temp': [], 'pod_text': [], 'nscd': [], 'systemd_programs': [], 'pam_userdb': [], 'sqlite_zipfile': [], 'apt_methods': [], 'apt_libraries': [], 'dpkg_source': []}
     for directory in ('/usr', '/sbin', '/bin'):
         for path in Path(directory).rglob('*'):
             if not path.is_file():
                 continue
+            if path.name.startswith('libeconf.so'):
+                modules['econf'].append(str(path))
+            if path.suffix == '.pm':
+                for key, suffix in (('file_path', 'File/Path.pm'), ('meta_yaml', 'CPAN/Meta/YAML.pm'),
+                                    ('module_load', 'Module/Load.pm'), ('net_ftp', 'Net/FTP.pm')):
+                    if str(path).endswith('/' + suffix):
+                        modules[key].append(str(path))
             if path.name == 'Temp.pm' and path.parent.name == 'File':
                 modules['file_temp'].append(str(path))
             if path.name == 'Text.pm' and path.parent.name == 'Pod':
@@ -164,6 +194,7 @@ def collect():
             'openssl_tls': openssl_tls_probe(),
             'openssl_backport': openssl_backport_probe(),
             'sqlite_store': sqlite_store_probe(),
+            'sqlite_fts5': sqlite_fts5_probe(), 'pam_econf_linked': pam_econf_linked(),
             'cpp_templates': {
                 'parallel_algorithm_exports': [name for name in defined if '__gnu_parallel' in name and '_Settings' not in name],
                 'vector_bool_exports': [name for name in defined if '_ZNSt6vectorIb' in name],

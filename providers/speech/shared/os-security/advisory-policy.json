@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "reviewed": "2026-11-15",
+  "reviewed": "2026-12-27",
   "scope": "Supported immutable Linuxamd64 service images and maintained file-job interface only; not arbitrary operator Python/shell or host security. Raw findings remain visible.",
   "records": {
     "CVE-2011-3374": {
@@ -261,7 +261,7 @@
     },
     "CVE-2026-18374": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-18374"
@@ -270,11 +270,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-19499": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-19499"
@@ -283,11 +283,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-19542": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-19542"
@@ -296,11 +296,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-5435": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-5435"
@@ -309,11 +309,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-6238": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-6238"
@@ -322,11 +322,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-6368": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-6368"
@@ -335,11 +335,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-6791": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-6791"
@@ -348,11 +348,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-77117": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-77117"
@@ -361,11 +361,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-80489": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-80489"
@@ -374,11 +374,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-8674": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-8674"
@@ -387,11 +387,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-86805": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-86805"
@@ -400,11 +400,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-89092": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-89092"
@@ -413,11 +413,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-95818": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-95818"
@@ -426,11 +426,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2010-4756": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2010-4756"
@@ -443,7 +443,7 @@
     },
     "CVE-2018-20796": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2018-20796"
@@ -461,7 +461,7 @@
     },
     "CVE-2019-1010022": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2019-1010022"
@@ -474,7 +474,7 @@
     },
     "CVE-2019-1010023": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2019-1010023"
@@ -490,7 +490,7 @@
     },
     "CVE-2019-1010024": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2019-1010024"
@@ -503,7 +503,7 @@
     },
     "CVE-2019-1010025": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2019-1010025"
@@ -516,7 +516,7 @@
     },
     "CVE-2019-9192": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2019-9192"
@@ -534,7 +534,7 @@
     },
     "CVE-2026-97399": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-97399"
@@ -543,7 +543,7 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2025-6141": {
       "source": "ncurses",
@@ -576,7 +576,7 @@
     },
     "CVE-2026-50812": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-50812"
@@ -585,11 +585,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-50813": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-50813"
@@ -598,11 +598,11 @@
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Exact hash-locked fixed upstream source or retained upstream patch, rebuilt for Debian13; actual versions and behavior are checked."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2021-45346": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2021-45346"
@@ -615,7 +615,7 @@
     },
     "CVE-2025-70873": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2025-70873"
@@ -727,7 +727,7 @@
     },
     "CVE-2007-5686": {
       "source": "shadow",
-      "source_version": "1:4.17.4-2",
+      "source_version": "1:4.17.5-0+deb13u1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2007-5686"
@@ -743,7 +743,7 @@
     },
     "CVE-2024-56433": {
       "source": "shadow",
-      "source_version": "1:4.17.4-2",
+      "source_version": "1:4.17.5-0+deb13u1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2024-56433"
@@ -760,7 +760,7 @@
     },
     "TEMP-0628843-DBAD28": {
       "source": "shadow",
-      "source_version": "1:4.17.4-2",
+      "source_version": "1:4.17.5-0+deb13u1",
       "severity": "LOW",
       "references": [
         "https://security-tracker.debian.org/tracker/TEMP-0628843-DBAD28"
@@ -952,17 +952,16 @@
     },
     "CVE-2026-84243": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-84243",
-        "https://sourceware.org/bugzilla/show_bug.cgi?id=17142"
+        "https://security-tracker.debian.org/tracker/CVE-2026-84243"
       ],
-      "status": "reviewed-service-boundary",
+      "status": "fixed-by-source-backport",
       "proof": {
         "type": "gettext-locale-boundary"
       },
-      "reason": "No fixed Debian source is listed. Maintained images force LC_ALL and LANGUAGE to C.UTF-8; actual runtime locale and absence of SSH/interpreters are checked. The file-job API does not accept environment variables or message catalogs. Operator locale overrides and arbitrary code are outside this supported profile. This limits the service exposure; it does not repair glibc."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-114690": {
       "source": "gcc-14",
@@ -1011,143 +1010,133 @@
     },
     "CVE-2026-119371": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119371",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119371"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119372": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119372",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119372"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119374": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "HIGH",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119374",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119374"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119375": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119375",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119375"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119376": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119376",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119376"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119377": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "LOW",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119377",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119377"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119379": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "HIGH",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119379",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119379"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119373": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "HIGH",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119373",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119373"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119378": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119378",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119378"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-119591": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
+      "source_version": "3.55.0-1~sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-119591",
-        "https://sqlite.org/releaselog/3_54_0.html"
+        "https://security-tracker.debian.org/tracker/CVE-2026-119591"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "fixed-source"
       },
-      "reason": "Official hash-locked Debian SQLite 3.54.1-2 sources contain the upstream 3.54.0 fixes; rebuilt for Debian13. Every shipped image must match the rebuilt source version and actual package/file facts. This supersedes the former caller-boundary disposition for these ten IDs."
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
     },
     "CVE-2026-76844": {
       "source": "zlib",
@@ -1203,7 +1192,7 @@
     "CVE-2026-91094": {
       "source": "dpkg",
       "source_version": "1.22.22",
-      "severity": "UNKNOWN",
+      "severity": "HIGH",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-91094"
       ],
@@ -1222,12 +1211,12 @@
     },
     "CVE-2026-100290": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "UNKNOWN",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-100290"
       ],
-      "status": "reviewed-service-boundary",
+      "status": "fixed-by-source-backport",
       "proof": {
         "type": "service-boundary",
         "commands": [
@@ -1236,19 +1225,19 @@
           "fgrep"
         ],
         "libraries": {
-          "libc.so.6": "c930313656f289aff92977beedae1ba038524158d53ca758d1f32a36041eef36"
+          "libc.so.6": "a57ebcb7c4201d39e054e1716c2690f508d8c7e67d0235ccf386b8d80ecdf015"
         }
       },
-      "reason": "regcomp/regexec allocation-failure cleanup can double-free memory under pressure. The media APIs do not accept native regular expressions; Python regex uses its separate engine. Grep/interpreters are absent. Native decoder availability risk is not proven unreachable. Debian currently lists no fixed source and marks a minor issue; UNKNOWN remains the scanner severity, not a claim of low severity. Acceptance requires the exact library digest, non-root/no-capability/no-new-privilege/no-setid service and absent shells/Perl. This is an explicit retained limitation, not a library fix; arbitrary operator code is outside scope."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-115819": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
+      "source_version": "2.44-7~sonovect13.1",
       "severity": "UNKNOWN",
       "references": [
         "https://security-tracker.debian.org/tracker/CVE-2026-115819"
       ],
-      "status": "reviewed-service-boundary",
+      "status": "fixed-by-source-backport",
       "proof": {
         "type": "service-boundary",
         "commands": [
@@ -1257,120 +1246,1133 @@
           "fgrep"
         ],
         "libraries": {
-          "libc.so.6": "c930313656f289aff92977beedae1ba038524158d53ca758d1f32a36041eef36"
+          "libc.so.6": "a57ebcb7c4201d39e054e1716c2690f508d8c7e67d0235ccf386b8d80ecdf015"
         }
       },
-      "reason": "Wide scanf conversion to a narrow array can write a second terminator past its end. No native scanf format or wide-conversion API is exposed. This restricted caller contract does not prove all bundled native decoder paths unreachable or repair the memory-safety defect. Debian currently lists no fixed source and marks a minor issue; UNKNOWN remains the scanner severity, not a claim of low severity. Acceptance requires the exact library digest, non-root/no-capability/no-new-privilege/no-setid service and absent shells/Perl. This is an explicit retained limitation, not a library fix; arbitrary operator code is outside scope."
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
     },
     "CVE-2026-88822": {
       "source": "openssl",
-      "source_version": "3.5.7-1~deb13u3+sonovect13.1",
-      "severity": "MEDIUM",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "LOW",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-88822",
-        "https://openssl-library.org/news/secadv/20261110.txt"
+        "https://security-tracker.debian.org/tracker/CVE-2026-88822"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "openssl-fixed-backport",
-        "lock_sha256": "76edf0322d49a02fe4e1311ad2c9325e7a72767339250f6b37dec41c318d54a0",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
         "cves": [
-          "CVE-2026-107496",
-          "CVE-2026-88822",
-          "CVE-2026-88823",
-          "CVE-2026-95691",
-          "CVE-2026-95692"
+          "CVE-2026-120664",
+          "CVE-2026-95690"
         ]
       },
-      "reason": "Official OpenSSL 3.5 branch security fixes and regression tests, rebuilt from hash-locked Debian sources. Qualification requires the exact source lock, successful upstream tests and matching installed library bytes."
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
     },
     "CVE-2026-88823": {
       "source": "openssl",
-      "source_version": "3.5.7-1~deb13u3+sonovect13.1",
-      "severity": "MEDIUM",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "LOW",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-88823",
-        "https://openssl-library.org/news/secadv/20261110.txt"
+        "https://security-tracker.debian.org/tracker/CVE-2026-88823"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "openssl-fixed-backport",
-        "lock_sha256": "76edf0322d49a02fe4e1311ad2c9325e7a72767339250f6b37dec41c318d54a0",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
         "cves": [
-          "CVE-2026-107496",
-          "CVE-2026-88822",
-          "CVE-2026-88823",
-          "CVE-2026-95691",
-          "CVE-2026-95692"
+          "CVE-2026-120664",
+          "CVE-2026-95690"
         ]
       },
-      "reason": "Official OpenSSL 3.5 branch security fixes and regression tests, rebuilt from hash-locked Debian sources. Qualification requires the exact source lock, successful upstream tests and matching installed library bytes."
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
     },
     "CVE-2026-95691": {
       "source": "openssl",
-      "source_version": "3.5.7-1~deb13u3+sonovect13.1",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-95691",
-        "https://openssl-library.org/news/secadv/20261110.txt"
+        "https://security-tracker.debian.org/tracker/CVE-2026-95691"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "openssl-fixed-backport",
-        "lock_sha256": "76edf0322d49a02fe4e1311ad2c9325e7a72767339250f6b37dec41c318d54a0",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
         "cves": [
-          "CVE-2026-107496",
-          "CVE-2026-88822",
-          "CVE-2026-88823",
-          "CVE-2026-95691",
-          "CVE-2026-95692"
+          "CVE-2026-120664",
+          "CVE-2026-95690"
         ]
       },
-      "reason": "Official OpenSSL 3.5 branch security fixes and regression tests, rebuilt from hash-locked Debian sources. Qualification requires the exact source lock, successful upstream tests and matching installed library bytes."
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
     },
     "CVE-2026-95692": {
       "source": "openssl",
-      "source_version": "3.5.7-1~deb13u3+sonovect13.1",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-95692",
-        "https://openssl-library.org/news/secadv/20261110.txt"
+        "https://security-tracker.debian.org/tracker/CVE-2026-95692"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "openssl-fixed-backport",
-        "lock_sha256": "76edf0322d49a02fe4e1311ad2c9325e7a72767339250f6b37dec41c318d54a0",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
         "cves": [
-          "CVE-2026-107496",
-          "CVE-2026-88822",
-          "CVE-2026-88823",
-          "CVE-2026-95691",
-          "CVE-2026-95692"
+          "CVE-2026-120664",
+          "CVE-2026-95690"
         ]
       },
-      "reason": "Official OpenSSL 3.5 branch security fixes and regression tests, rebuilt from hash-locked Debian sources. Qualification requires the exact source lock, successful upstream tests and matching installed library bytes."
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
     },
     "CVE-2026-107496": {
       "source": "openssl",
-      "source_version": "3.5.7-1~deb13u3+sonovect13.1",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
       "severity": "MEDIUM",
       "references": [
-        "https://security-tracker.debian.org/tracker/CVE-2026-107496",
-        "https://openssl-library.org/news/secadv/20261110.txt"
+        "https://security-tracker.debian.org/tracker/CVE-2026-107496"
       ],
       "status": "fixed-by-source-backport",
       "proof": {
         "type": "openssl-fixed-backport",
-        "lock_sha256": "76edf0322d49a02fe4e1311ad2c9325e7a72767339250f6b37dec41c318d54a0",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
         "cves": [
-          "CVE-2026-107496",
-          "CVE-2026-88822",
-          "CVE-2026-88823",
-          "CVE-2026-95691",
-          "CVE-2026-95692"
+          "CVE-2026-120664",
+          "CVE-2026-95690"
         ]
       },
-      "reason": "Official OpenSSL 3.5 branch security fixes and regression tests, rebuilt from hash-locked Debian sources. Qualification requires the exact source lock, successful upstream tests and matching installed library bytes."
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-107493": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "LOW",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-107493"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-107494": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "HIGH",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-107494"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-119586": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "HIGH",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-119586"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-120664": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-120664",
+        "https://github.com/openssl/openssl/commit/7b8b76968ed09e0d9b9e4a920f269c4b639953f9.patch"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian base remains affected. Require the official 3.5 branch repair, matching lock, matching installed binaries and upstream regression suite."
+    },
+    "CVE-2026-120666": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "LOW",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-120666"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-121481": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "LOW",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-121481",
+        "https://openssl-library.org/news/secadv/20261222.txt"
+      ],
+      "status": "not-affected-by-version",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "OpenSSL explicitly excludes 3.5 from this issue despite the Debian package match. The version, source lock, regression suite and installed libraries must still match."
+    },
+    "CVE-2026-121482": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-121482"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-124709": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "HIGH",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-124709"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-125709": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-125709"
+      ],
+      "status": "reviewed-service-boundary",
+      "proof": {
+        "type": "cpp-stream-service-boundary",
+        "library_sha256": "972bb2a18b71140dab0240f8a1f68ab3fb1d56bcd4c4f824a91b70888faf5a00"
+      },
+      "reason": "Unfixed on this stable branch. Repeated failed single-byte C++ file-stream writes can cause memory corruption or denial of service. The API does not offer a caller-controlled C++ output stream or destination. Only the exact non-root immutable runtime with no shell/compiler qualifies; this is not proof about all native code. Do not extend this assessment to custom plugins or arbitrary filesystem access."
+    },
+    "CVE-2026-137898": {
+      "source": "pam",
+      "source_version": "1.7.0-5",
+      "severity": "LOW",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-137898"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "modules": [
+          "econf"
+        ]
+      },
+      "reason": "Debian does not build PAM with libeconf support. Require absence of libeconf and of a libeconf dependency in the installed PAM libraries/modules."
+    },
+    "CVE-2026-139841": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-139841"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "file_path"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-139842": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-139842"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "file_path"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-139843": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-139843"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "file_path"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-139845": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-139845"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "file_path"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-145112": {
+      "source": "glibc",
+      "source_version": "2.44-7~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-145112"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
+    },
+    "CVE-2026-145576": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-145576"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-145577": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-145577"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-146837": {
+      "source": "glibc",
+      "source_version": "2.44-7~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-146837"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
+    },
+    "CVE-2026-146838": {
+      "source": "glibc",
+      "source_version": "2.44-7~sonovect13.1",
+      "severity": "HIGH",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-146838"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
+    },
+    "CVE-2026-148636": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-148636"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "meta_yaml"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-148716": {
+      "source": "glibc",
+      "source_version": "2.44-7~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-148716"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists glibc 2.44-7 as fixed. Rebuilt on Debian 13 with GCC 14; exact source identity required."
+    },
+    "CVE-2026-151128": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-151128"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "module_load"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-151129": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-151129"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "module_load"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-152923": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-152923"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "fts5-disabled"
+      },
+      "reason": "Not fixed by the version upgrade. The affected FTS5 extension must be compiled out, unregistered and unavailable to a new in-memory connection."
+    },
+    "CVE-2026-154739": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "HIGH",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-154739"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "fts5-disabled"
+      },
+      "reason": "Not fixed by the version upgrade. The affected FTS5 extension must be compiled out, unregistered and unavailable to a new in-memory connection."
+    },
+    "CVE-2026-154740": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "HIGH",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-154740"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "fts5-disabled"
+      },
+      "reason": "Not fixed by the version upgrade. The affected FTS5 extension must be compiled out, unregistered and unavailable to a new in-memory connection."
+    },
+    "CVE-2026-154741": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-154741"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "fts5-disabled"
+      },
+      "reason": "Not fixed by the version upgrade. The affected FTS5 extension must be compiled out, unregistered and unavailable to a new in-memory connection."
+    },
+    "CVE-2026-154742": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-154742"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "fts5-disabled"
+      },
+      "reason": "Not fixed by the version upgrade. The affected FTS5 extension must be compiled out, unregistered and unavailable to a new in-memory connection."
+    },
+    "CVE-2026-156327": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156327"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156328": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156328"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156329": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156329"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156330": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156330"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156331": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156331"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156332": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156332"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156333": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156333"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156334": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156334"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-156335": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-156335"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159445": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159445"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159446": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159446"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159447": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159447"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159448": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159448"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159449": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159449"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159450": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159450"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159451": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159451"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159452": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159452"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159453": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159453"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159454": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159454"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159455": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159455"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159456": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159456"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159457": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159457"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159458": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159458"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159459": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159459"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159460": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159460"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159502": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159502"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159503": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159503"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-159504": {
+      "source": "sqlite3",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-159504"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "The Debian tracker lists SQLite 3.55.0-1 as fixed. The runtime rebuild retains the upstream repair; Tcl packaging and disabled FTS5 are independent changes."
+    },
+    "CVE-2026-35190": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-35190"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-40558": {
+      "source": "perl",
+      "source_version": "5.40.1-6+deb13u1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-40558"
+      ],
+      "status": "affected-program-absent",
+      "proof": {
+        "type": "absence",
+        "commands": [
+          "perl"
+        ],
+        "modules": [
+          "net_ftp"
+        ]
+      },
+      "reason": "The immutable image excludes the interpreter and the affected Perl module. Both checks must pass on each image; package metadata alone is insufficient."
+    },
+    "CVE-2026-84785": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "LOW",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-84785"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-84786": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-84786"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian lists 3.5.10-1~deb13u1 as fixed; the corresponding source is rebuilt with two later branch fixes. Require exact patched library, test and lock evidence."
+    },
+    "CVE-2026-95690": {
+      "source": "openssl",
+      "source_version": "3.5.10-1~deb13u1+sonovect13.1",
+      "severity": "MEDIUM",
+      "references": [
+        "https://security-tracker.debian.org/tracker/CVE-2026-95690",
+        "https://github.com/openssl/openssl/commit/efa1372d949a1ceb61063aa4cd9fb89caeca1257.patch"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "openssl-fixed-backport",
+        "lock_sha256": "d1164475e6a44e980d2f2e6593808152a693139598636861464eb26561b6c5ff",
+        "cves": [
+          "CVE-2026-120664",
+          "CVE-2026-95690"
+        ]
+      },
+      "reason": "Debian base remains affected. Require the official 3.5 branch repair, matching lock, matching installed binaries and upstream regression suite."
+    },
+    "TEMP-0000000-071C74": {
+      "source": "xz-utils",
+      "source_version": "5.8.5-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-071C74"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies xz-utils 5.8.5-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-402D17": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-402D17"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-414660": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-414660"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-43231F": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-43231F"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-6EAC3E": {
+      "source": "xz-utils",
+      "source_version": "5.8.5-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-6EAC3E"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies xz-utils 5.8.5-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-AE2C66": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-AE2C66"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-BA0480": {
+      "source": "xz-utils",
+      "source_version": "5.8.5-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-BA0480"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies xz-utils 5.8.5-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-ED49F3": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-ED49F3"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-F88C7E": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-F88C7E"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
+    },
+    "TEMP-0000000-FCA4C0": {
+      "source": "libseccomp",
+      "source_version": "2.6.2-2~sonovect13.1",
+      "severity": "UNKNOWN",
+      "references": [
+        "https://security-tracker.debian.org/tracker/TEMP-0000000-FCA4C0"
+      ],
+      "status": "fixed-by-source-backport",
+      "proof": {
+        "type": "fixed-source"
+      },
+      "reason": "Debian identifies libseccomp 2.6.2-2 as fixed. Exact-source Debian 13 rebuild; this does not qualify the host or its container engine."
     }
   }
 }

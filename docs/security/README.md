@@ -1,5 +1,7 @@
 # Security evidence
 
+- [0.5.0 source review](advisory-review-20261227.md): rebuilt libraries, disabled extensions, retained restrictions and role locks.
+
 - [0.4.1 OpenSSL source fixes](release-041-advisories-20261115.md): official 3.5 fixes, upstream tests and actual-library verification.
 
 - [v0.2.0 dependency update](release-020-advisories-20261107.md): fixed SQLite/zlib sources, removed APT entry points, retained Perl absence and manually reviewed page changes.

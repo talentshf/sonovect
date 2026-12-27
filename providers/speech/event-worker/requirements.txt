@@ -1,4 +1,4 @@
-transformers==5.20.2
+transformers==5.25.0
 numpy==2.5.4
 scipy==1.18.1
 fastapi==0.150.0

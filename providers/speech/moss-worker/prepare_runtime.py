@@ -34,7 +34,7 @@ def prepare(root):
     if project["name"] != "moss-audio" or project["version"] != "0.1.0":
         raise RuntimeError("moss_upstream_version_mismatch")
     dependencies = [item for item in project["dependencies"] if item not in {"gradio", "streamlit"}]
-    dependencies += ["transformers==5.20.2", "accelerate==1.15.0", "torch==2.14.1", "torchaudio==2.11.0"]
+    dependencies += ["transformers==5.25.0", "accelerate==1.15.0", "torch==2.14.1", "torchaudio==2.11.0"]
     package = '\n'.join([
         '[build-system]', 'requires = ["setuptools==84.2.0", "wheel==0.48.0"]',
         'build-backend = "setuptools.build_meta"', '', '[project]',

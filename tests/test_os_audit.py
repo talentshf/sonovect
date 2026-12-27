@@ -81,7 +81,7 @@ class OSAuditTests(unittest.TestCase):
         self.assertTrue(module.classify(audit, facts)['unresolved_lower_severity'])
 
     def test_reviewed_boundary_remains_explicit_and_requires_supported_profile(self):
-        audit, facts = self.fixture('CVE-2019-1010022', 'glibc', '2.43-7~sonovect13.1')
+        audit, facts = self.fixture('CVE-2019-1010022', 'glibc', '2.44-7~sonovect13.1')
         audit['Results'][0]['Vulnerabilities'][0]['Severity'] = 'LOW'
         facts['residual'] = {'uid': 10001, 'effective_capabilities': '0000000000000000',
                              'no_new_privileges': '1', 'commands': {x: [] for x in ['sh', 'bash', 'dash', 'perl']}}
@@ -91,7 +91,7 @@ class OSAuditTests(unittest.TestCase):
         self.assertTrue(module.classify(audit, facts)['unresolved_lower_severity'])
 
     def test_specific_loader_entry_requires_actual_ldd_absence(self):
-        audit, facts = self.fixture('CVE-2019-1010023', 'glibc', '2.43-7~sonovect13.1')
+        audit, facts = self.fixture('CVE-2019-1010023', 'glibc', '2.44-7~sonovect13.1')
         audit['Results'][0]['Vulnerabilities'][0]['Severity'] = 'LOW'
         facts['residual'] = {'uid':10001,'effective_capabilities':'0000000000000000',
                              'no_new_privileges':'1','commands':{x:[] for x in ['sh','bash','dash','perl']}}
@@ -107,7 +107,7 @@ class NewRuntimeBoundaryTests(unittest.TestCase):
 
     def test_sqlite_fixed_source_cannot_qualify_an_older_library(self):
         cid = 'CVE-2026-119373'
-        audit, facts = self.fixture(cid, 'sqlite3', '3.54.1-2~sonovect13.2')
+        audit, facts = self.fixture(cid, 'sqlite3', '3.55.0-1~sonovect13.1')
         accepted = module.classify(audit, facts)
         self.assertFalse(accepted['unresolved_high_critical'])
         self.assertEqual(accepted['reviewed_high_critical'][0]['status'], 'fixed-by-source-backport')
@@ -193,7 +193,7 @@ class NewRuntimeBoundaryTests(unittest.TestCase):
 class GettextBoundaryTests(unittest.TestCase):
     fixture = OSAuditTests.fixture
     def test_locale_boundary_requires_all_actual_profile_fields(self):
-        audit,facts=self.fixture('CVE-2026-84243','glibc','2.43-7~sonovect13.1')
+        audit,facts=self.fixture('CVE-2026-84243','glibc','2.44-7~sonovect13.1')
         audit['Results'][0]['Vulnerabilities'][0]['Severity']='MEDIUM'
         facts['residual']={'uid':10001,'effective_capabilities':'0000000000000000','no_new_privileges':'1',
             'commands':{k:[] for k in ('sh','bash','dash','perl')},
@@ -208,7 +208,7 @@ class Release040BoundaryTests(unittest.TestCase):
     fixture = OSAuditTests.fixture
 
     def test_openssl_requires_patched_source_tests_and_matching_library_bytes(self):
-        cid = 'CVE-2026-88822'
+        cid = 'CVE-2026-95690'
         rule = module.POLICY[cid]
         audit, facts = self.fixture(cid, 'openssl', rule['source_version'])
         audit['Results'][0]['Vulnerabilities'][0]['Severity'] = 'MEDIUM'
@@ -228,9 +228,9 @@ class Release040BoundaryTests(unittest.TestCase):
         facts['packages'][0]['source_version'] = '3.5.7-1~deb13u3'
         self.assertTrue(module.classify(audit, facts)['unresolved_lower_severity'])
 
-    def test_new_unknown_glibc_finding_is_not_downgraded_or_accepted_without_digest(self):
-        audit,facts=self.fixture('CVE-2026-100290','glibc','2.43-7~sonovect13.1')
-        audit['Results'][0]['Vulnerabilities'][0]['Severity']='UNKNOWN'
+    def test_glibc_source_fix_also_requires_expected_library_evidence(self):
+        audit,facts=self.fixture('CVE-2026-100290','glibc','2.44-7~sonovect13.1')
+        audit['Results'][0]['Vulnerabilities'][0]['Severity']=module.POLICY['CVE-2026-100290']['severity']
         proof=module.POLICY['CVE-2026-100290']['proof']
         facts['residual']={'uid':10001,'effective_capabilities':'0000000000000000','no_new_privileges':'1',
             'commands':{k:[] for k in ('sh','bash','dash','perl','grep','egrep','fgrep')},
@@ -238,3 +238,33 @@ class Release040BoundaryTests(unittest.TestCase):
         self.assertFalse(module.classify(audit,facts)['unresolved_lower_severity'])
         del facts['residual']['libraries']
         self.assertTrue(module.classify(audit,facts)['unresolved_lower_severity'])
+
+class Release050Tests(unittest.TestCase):
+    fixture = OSAuditTests.fixture
+
+    def test_fts5_must_be_absent_from_compiler_and_module_inventory(self):
+        audit, facts = self.fixture('CVE-2026-154739', 'sqlite3', '3.55.0-1~sonovect13.1')
+        facts['residual'] = {'sqlite_fts5': {'compiled': False, 'registered': False, 'usable': False}}
+        self.assertFalse(module.classify(audit, facts)['unresolved_high_critical'])
+        for key in facts['residual']['sqlite_fts5']:
+            for value in (True, None):
+                bad = copy.deepcopy(facts)
+                bad['residual']['sqlite_fts5'][key] = value
+                self.assertTrue(module.classify(audit, bad)['unresolved_high_critical'])
+        facts['packages'][0]['source_version'] = '3.54.1-2~sonovect13.2'
+        self.assertTrue(module.classify(audit, facts)['unresolved_high_critical'])
+
+    def test_dpkg_requires_high_severity_and_no_source_unpacker(self):
+        audit, facts = self.fixture('CVE-2026-91094', 'dpkg', '1.22.22')
+        facts['residual'] = {'commands': {'dpkg-source': [], 'perl': []}, 'modules': {'dpkg_source': []}}
+        self.assertFalse(module.classify(audit, facts)['unresolved_high_critical'])
+        facts['residual']['modules']['dpkg_source'] = ['Source.pm']
+        self.assertTrue(module.classify(audit, facts)['unresolved_high_critical'])
+
+    def test_pam_requires_library_evidence_not_just_package_name(self):
+        audit, facts = self.fixture('CVE-2026-137898', 'pam', '1.7.0-5')
+        audit['Results'][0]['Vulnerabilities'][0]['Severity'] = 'LOW'
+        facts['residual'] = {'modules': {'econf': []}, 'pam_econf_linked': False}
+        self.assertFalse(module.classify(audit, facts)['unresolved_lower_severity'])
+        del facts['residual']['pam_econf_linked']
+        self.assertTrue(module.classify(audit, facts)['unresolved_lower_severity'])

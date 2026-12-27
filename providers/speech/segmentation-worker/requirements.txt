@@ -7,7 +7,7 @@ soundfile==0.14.0
 fastapi==0.150.0
 uvicorn==0.54.0
 python-multipart==0.0.32
-transformers==5.20.2
+transformers==5.25.0
 scipy==1.18.1
 fireredvad==0.0.2
 kaldi-native-fbank==1.22.3

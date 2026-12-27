@@ -43,8 +43,8 @@ def main():
     subprocess.run(['dpkg-source', '--before-build', '.'], cwd=source, check=True)
     changelog = source / 'debian/changelog'
     changelog.write_text(f"openssl ({LOCK['version']}) trixie; urgency=high\n\n"
-        '  * Apply official November 2026 security fixes and regression tests.\n\n'
-        ' -- Sonovect contributors <noreply@example.invalid>  Sun, 15 Nov 2026 12:00:00 +0000\n\n'
+        '  * Apply official December 2026 security fixes and regression tests.\n\n'
+        ' -- Sonovect contributors <noreply@example.invalid>  Sun, 27 Dec 2026 11:00:00 +0000\n\n'
         + changelog.read_text())
     # Preserve a normal quilt source package containing all modifications.
     subprocess.run(['dpkg-source', '-b', LOCK['directory']], cwd=ROOT, check=True)

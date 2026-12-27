@@ -1,76 +1,67 @@
 {
-  "reviewed_utc": "2026-11-15T09:42:20.077303+00:00",
-  "review_scope": "Two changed tracker pages reviewed on2026-11-15; the other eight digests unchanged. Existing source identities, exact-library guards and unfixed service-boundary residual risks retained. Details: docs/security/advisory-review-20261115.md. This is not a library fix, image scan, or proof of native decoder unreachability. OpenSSL entries removed from retained limitations in 0.4.1 because the official fixes are now built and checked; the other page digests are unchanged.",
+  "reviewed": "2026-12-27",
+  "reviewed_utc": "2026-12-27T12:47:13.489705+00:00",
+  "review_scope": "Reviewed current Debian tracker tables and notes against the pinned source versions. See docs/security/advisory-review-20261227.md. Not an image scan or library fix.",
   "records": {
     "CVE-2010-4756": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "f533ac8a3db59674508e1db045567d39b4432ddd6ad68810721959aae3a6878f",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "e242147a0abc32fa761d29774b3fb23ea117b064c1b0772c0c911ef1544cf91a",
       "url": "https://security-tracker.debian.org/tracker/CVE-2010-4756"
     },
     "CVE-2018-20796": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "bc0b7800ada2fac1934e421b4d00f1c4ef1ddd5010009a65802c464e8d50943b",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "5d05c4875bdc83944d369ab0d650d345f92e248786cad958d1cdde86e7451cd1",
       "url": "https://security-tracker.debian.org/tracker/CVE-2018-20796"
     },
     "CVE-2019-1010022": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "5a412e277e3e6a1459ad759f2380b77066af846a5f701c649eec4a5f6256140f",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "789a2d3bbe6c065143273dd780829f50efbb2325cde20695fdc3a610c391213c",
       "url": "https://security-tracker.debian.org/tracker/CVE-2019-1010022"
     },
     "CVE-2019-1010023": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "ea054863e2d0612cb96fd9ff8f3b99b31cd5a3874a73e9c18a6b965134d266e1",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "ef8083a4520590bd11ae01fdc61b71ea5a241036b71a1aac80fdd1670dae77eb",
       "url": "https://security-tracker.debian.org/tracker/CVE-2019-1010023"
     },
     "CVE-2019-1010024": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "5b05c0669fae462fc096e15b0d80e2318495cb322143fcb139b2a202f42d8246",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "e8e0a3ff603f3911a016fffa783542b281d2d2a251e66e77b8e120ee853e9f26",
       "url": "https://security-tracker.debian.org/tracker/CVE-2019-1010024"
     },
     "CVE-2019-1010025": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "347e807a51e78bc887475663a2fdc342381fdabe8be401bf4ff67fc76088c7c7",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "345010347797d00cc38e6c95d96c36894d6a1045dc8825c70a2c548ce8a90952",
       "url": "https://security-tracker.debian.org/tracker/CVE-2019-1010025"
     },
     "CVE-2019-9192": {
       "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "4cc63563ceb63e881ed851ef63b17e77f930177d2ed146356ddae836c6064807",
+      "source_version": "2.44-7~sonovect13.1",
+      "semantic_sha256": "eccdc20d3057274a75db214dcbdb03f1b3d33431e32314862cbb79d1d44084b3",
       "url": "https://security-tracker.debian.org/tracker/CVE-2019-9192"
     },
     "CVE-2021-45346": {
       "source": "sqlite3",
-      "source_version": "3.54.1-2~sonovect13.2",
-      "semantic_sha256": "ef2c3ba10bcc989aec7c946ddf8f42603ec616c0391bf412195461a46b68598e",
+      "source_version": "3.55.0-1~sonovect13.1",
+      "semantic_sha256": "9445211bed3c3b9d4af8fc73334be052b13c5c733f8fb40d69cb78b62ca171a6",
       "url": "https://security-tracker.debian.org/tracker/CVE-2021-45346"
-    },
-    "CVE-2026-84243": {
-      "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "42bbfe80c6511790dcf312d5e23426e5903767aed44f709e7dd8ec173d58374a",
-      "url": "https://security-tracker.debian.org/tracker/CVE-2026-84243"
     },
     "CVE-2026-115456": {
       "source": "gcc-14",
       "source_version": "14.2.0-19",
-      "semantic_sha256": "1aaf796c7b7566ea7808187d5054648865ec9dd7ecd47f7ac0a96688e2b6274e"
+      "semantic_sha256": "e9929cf9b8edcb074ee696101aea717d43bb3e3d7bf9eb04ad4fc6fe950cb48c",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-115456"
     },
-    "CVE-2026-100290": {
-      "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "14a78caeef9a903461c2335be49ed4144c305686d891d0f1c07c6e92a64d9898"
-    },
-    "CVE-2026-115819": {
-      "source": "glibc",
-      "source_version": "2.43-7~sonovect13.1",
-      "semantic_sha256": "145204fe01a3fb93188ec6cbfce7989bb1449c68d869b5ac822763e0cd78ac3d"
+    "CVE-2026-125709": {
+      "source": "gcc-14",
+      "source_version": "14.2.0-19",
+      "semantic_sha256": "ec4391eef837d31a9be74317e361455aece141b485042ed6a177ae45d7634a75",
+      "url": "https://security-tracker.debian.org/tracker/CVE-2026-125709"
     }
-  },
-  "reviewed": "2026-11-15"
+  }
 }

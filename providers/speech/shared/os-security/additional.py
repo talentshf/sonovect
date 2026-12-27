@@ -29,7 +29,7 @@ def prepare():
         directory = ROOT / spec['directory']
         if name == 'glibc':
             # The upstream library supports this compiler; use the stable
-            # distribution's GCC14 instead of unstable packaging's GCC15.
+            # distribution's GCC14 instead of unstable packaging's GCC16.
             changed = []
             for candidate in (directory / 'debian').rglob('*'):
                 if not candidate.is_file():
@@ -38,7 +38,7 @@ def prepare():
                     original = candidate.read_text()
                 except UnicodeDecodeError:
                     continue
-                updated = original.replace('gcc-15', 'gcc-14').replace('g++-15', 'g++-14')
+                updated = original.replace('gcc-16', 'gcc-14').replace('g++-16', 'g++-14')
                 if updated != original:
                     candidate.write_text(updated)
                     changed.append(str(candidate.relative_to(directory)))
@@ -65,7 +65,7 @@ def prepare():
         path = directory / 'debian/changelog'
         path.write_text(f"{name} ({spec['version']}) trixie; urgency=high\n\n"
                         '  * Rebuild fixed library sources for the Sonovect Debian13 container.\n\n'
-                        ' -- Sonovect contributors <noreply@example.invalid>  Tue, 20 Oct 2026 15:00:00 +0000\n\n'
+                        ' -- Sonovect contributors <noreply@example.invalid>  Sun, 27 Dec 2026 11:00:00 +0000\n\n'
                         + path.read_text())
         subprocess.run(['dpkg-source', '-b', spec['directory']], cwd=ROOT, check=True)
 
@@ -82,7 +82,16 @@ def adapt_sqlite_packaging(directory):
     end = text.find('\nbinary-indep:', start)
     if text.count(secondary) != 1 or text.count(install) != 1 or start < 0 or end < start:
         raise RuntimeError('Unexpected SQLite Tcl packaging; review source lock')
-    text = text[:start] + text[end:]
+    if text.count('--enable-fts5') != 1:
+        raise RuntimeError('Unexpected FTS5 configuration')
+    text = (text[:start] + text[end:]).replace('--enable-fts5', '--disable-fts5')
+    # Only the explicitly disabled extension's initializer may disappear.
+    symbols = directory / 'debian/libsqlite3-0.symbols'
+    initializer = ' sqlite3Fts5Init@Base 3.37.0\n'
+    table = symbols.read_text()
+    if table.count(initializer) != 1:
+        raise RuntimeError('Unexpected FTS5 symbol inventory')
+    symbols.write_text(table.replace(initializer, ''))
     rules.write_text(text.replace(secondary, 'TCLV_SECONDARY =').replace(install, ''))
     control = directory / 'debian/control'
     text = control.read_text()
@@ -90,8 +99,8 @@ def adapt_sqlite_packaging(directory):
         raise RuntimeError('Unexpected SQLite Tcl build dependency')
     control.write_text(text.replace(', tcl9.1-dev', ''))
     (directory / 'debian/sonovect-build.json').write_text(json.dumps({
-        'tcl_build_version': '8.6', 'selected_runtime_package': 'libsqlite3-0',
-        'packaging_files_adjusted': ['debian/rules', 'debian/control'],
+        'fts5': False, 'tcl_build_version': '8.6', 'selected_runtime_package': 'libsqlite3-0',
+        'packaging_files_adjusted': ['debian/rules', 'debian/control', 'debian/libsqlite3-0.symbols'],
         'upstream_code_changed': False}, indent=2) + '\n')
 
 

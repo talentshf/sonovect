@@ -20,7 +20,9 @@ RUN DEB_GCC_VERSION=-14 python /opt/os-security/additional.py build glibc
 RUN python /opt/os-security/additional.py finalize
 
 FROM os-security-build AS os-security-fixed
-RUN apt-get -o Acquire::Retries=0 update && apt-get -o Acquire::Retries=0 install -y --no-install-recommends libzstd-dev
+RUN apt-get -o Acquire::Retries=0 update && apt-get -o Acquire::Retries=0 install -y --no-install-recommends libzstd-dev autopoint
+COPY --chmod=644 providers/speech/shared/os-security/support.py providers/speech/shared/os-security/support-lock.json /opt/os-security/
+RUN python /opt/os-security/support.py
 COPY --chmod=644 providers/speech/shared/os-security/openssl-security.py providers/speech/shared/os-security/openssl-peer-probe.py providers/speech/shared/os-security/openssl-source-lock.json /opt/os-security/
 COPY --chmod=644 providers/speech/shared/os-security/openssl-patches/ /opt/os-security/openssl-patches/
 RUN python /opt/os-security/openssl-security.py

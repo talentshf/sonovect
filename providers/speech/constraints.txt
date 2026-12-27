@@ -3,7 +3,7 @@ fastapi==0.150.0
 starlette==1.9.0
 uvicorn==0.54.0
 python-multipart==0.0.33
-transformers==5.20.2
+transformers==5.25.0
 accelerate==1.15.0
 torch==2.14.1
 torchaudio==2.11.0
