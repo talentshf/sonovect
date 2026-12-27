@@ -15,7 +15,7 @@ Sonovect v0.5.0。先配置服务入口 `SONOVECT_URL`，认证二选一：令�
 三个附加开关互不隐式开启；布尔值不能用字符串，未知字段拒绝。一个部署选一个人声后端，任务不能临时换模型。缺能力在接单前拒绝。视频只处理所选音轨，声道下混单声道。
 
 Qwen（通义千问）的术语用于提示识别，不是需要插入正文的内容。程序按
-[官方文档](https://huggingface.co/docs/transformers/v5.20.2/model_doc/qwen3_asr#context--hotwords)
+[官方文档](https://huggingface.co/docs/transformers/v5.25.0/model_doc/qwen3_asr#context--hotwords)
 给词表加上明确标签，但模型仍可能出现[上下文混入输出](https://github.com/QwenLM/Qwen3-ASR/issues/186)。
 片段输出连续词表项或较长的上下文原句时，程序仅对同一音频片段撤掉全部上下文再识别一次，
 再为最终文字生成时间对齐；不会直接删除命中的术语。录音中真实说出的词表可以在复核后保留，

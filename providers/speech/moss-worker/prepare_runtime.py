@@ -57,6 +57,13 @@ def prepare(root):
     replace_once(root / "src/modeling_moss_audio.py",
                  '        if cache_position is not None and cache_position[0] > 0:',
                  '        cached_length = past_key_values.get_seq_length() if hasattr(past_key_values, "get_seq_length") else 0\n        if cached_length > 0 or (cache_position is not None and cache_position[0] > 0):')
+    # Transformers 5.25 passes and returns the KV state as `cache`. Update the
+    # pinned model's forward, output, device placement and generation together.
+    model_path = root / "src/modeling_moss_audio.py"
+    model = model_path.read_text()
+    if model.count("past_key_values") != 12:
+        raise RuntimeError("moss_cache_preimage_mismatch")
+    model_path.write_text(model.replace("past_key_values", "cache"))
     (root / "UPSTREAM-LICENSE-STATEMENT.md").write_text(
         "# Original upstream declaration and unresolved text\n\n"
         "Pinned upstream: OpenMOSS/MOSS-Audio 5cbb1d823937cd5b5de3d8fa4d3a7253ebd3b883.\n"

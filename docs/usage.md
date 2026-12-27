@@ -15,7 +15,7 @@ Sonovect v0.5.0. Configure a service endpoint and one authentication method (`SO
 The three analysis switches never imply each other. All booleans are strict; unknown fields fail. A deployment selects one vocal backend; jobs cannot change it. Missing capability is rejected before admission. Video uses only its selected audio track; channels downmix to mono.
 
 Qwen hotwords are vocabulary hints, not text to insert into a transcript. They
-are labelled using the [documented vocabulary prompt](https://huggingface.co/docs/transformers/v5.20.2/model_doc/qwen3_asr#context--hotwords).
+are labelled using the [documented vocabulary prompt](https://huggingface.co/docs/transformers/v5.25.0/model_doc/qwen3_asr#context--hotwords).
 Qwen can nevertheless [copy context into its output](https://github.com/QwenLM/Qwen3-ASR/issues/186).
 When a chunk copies adjacent vocabulary entries or a longer context span,
 Sonovect decodes that same chunk once more without any context, then aligns the
