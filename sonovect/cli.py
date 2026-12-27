@@ -2,8 +2,10 @@
 import argparse
 import json
 import sys
-from .client import Client
+from .client import Client, diagnostics
+from .receipts import Failure, job_id
 from .models import Options
+from pydantic import ValidationError
 from . import __version__
 
 
@@ -15,7 +17,13 @@ def main(argv=None):
         else:
             from .assets import main as operator_main
         return operator_main(argv[1:])
-    parser = argparse.ArgumentParser(prog="sonovect")
+    class Parser(argparse.ArgumentParser):
+        def error(self, message):
+            if "--error-json" in argv:
+                raise Failure("arguments", "invalid_arguments", False, action="check_options")
+            super().error(message)
+
+    parser = Parser(prog="sonovect")
     parser.add_argument("--version", action="version", version=__version__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("setup", help="Select deployment models and generate private configuration")
@@ -59,6 +67,7 @@ def main(argv=None):
         if name == "wait":
             sub.add_argument("--timeout", type=float, default=7200)
     commands.add_parser("capabilities")
+    commands.add_parser("doctor", help="Check local client, MCP environment and service without uploading")
     stream = commands.add_parser("stream", help="Stream 24kHz mono PCM16 WAV or live PCM stdin; emit OpenAI NDJSON events")
     stream.add_argument("file", nargs="?")
     stream.add_argument("--stdin", action="store_true", help="Read raw little-endian PCM16 mono 24kHz from stdin")
@@ -66,11 +75,26 @@ def main(argv=None):
     stream.add_argument("--hotword", action="append", default=[])
     ready = commands.add_parser("ready", help="Check service/worker readiness without loading models")
     ready.add_argument("--details", action="store_true", help="Include authenticated component diagnostics")
-    args = parser.parse_args(argv)
+    for command in commands.choices.values():
+        command.add_argument("--error-json", action="store_true", help="Emit a machine-readable failure receipt on stderr")
+    try:
+        args = parser.parse_args(argv)
+    except Failure as error:
+        print(json.dumps(error.receipt), file=sys.stderr)
+        return 2
+    original = job_id(getattr(args, "job_id", None))
     client = None
     try:
-        client = Client()
-        if args.command == "stream":
+        if hasattr(args, "job_id") and not original:
+            raise Failure("arguments", "invalid_job_id", False, action="check_receipt")
+        try:
+            client = Client()
+        except ValueError:
+            if args.command != "doctor":
+                raise
+        if args.command == "doctor":
+            value = diagnostics(client)
+        elif args.command == "stream":
             if bool(args.file) == bool(args.stdin):
                 raise ValueError("select_one_stream_input")
             from .stream_client import run
@@ -89,6 +113,7 @@ def main(argv=None):
                                analyze_sound=args.analyze_sound, analyze_voice=args.analyze_voice, hotwords=args.hotword, audio_track=args.audio_track,
                                measure_voice=args.measure_voice, channel_mode=args.channel_mode)
             value = client.submit(args.files, selected, args.idempotency_key, args.callback_url)
+            original = value["id"]
             if args.wait:
                 value = client.wait(value["id"])
         elif args.command == "status":
@@ -98,26 +123,41 @@ def main(argv=None):
         elif args.command == "export":
             value = client.export(args.job_id, args.directory)
         elif args.command in {"cancel", "retry"}:
-            value = client.request("POST", f"/v1/jobs/{args.job_id}/{args.command}").json()
+            value = client.control(args.job_id, args.command)
         elif args.command == "ready":
             value = client.readiness(details=args.details)
         elif args.command == "capabilities":
             value = client.request("GET", "/v1/capabilities").json()
         else:
-            response = client.request("GET", f"/v1/jobs/{args.job_id}/{args.command}",
-                                      params={"format": args.format} if args.command == "result" else {})
+            value = client.result(args.job_id, args.command, getattr(args, "format", "json"))
             if args.command == "result" and args.format != "json":
-                sys.stdout.write(response.text)
+                sys.stdout.write(value)
                 return 0
-            value = response.json()
         print(json.dumps(value, ensure_ascii=False, indent=2))
-        if args.command == "ready":
-            return 0 if value["status"] == "ready" else 1
-        return 2 if isinstance(value, dict) and value.get("status") in {"partial", "failed", "cancelled", "expired"} else 0
+        if args.command == "ready" and value["status"] != "ready":
+            if args.error_json:
+                print(json.dumps(Failure("ready", "not_ready", action="check_service").receipt), file=sys.stderr)
+            return 1
+        if isinstance(value, dict) and value.get("status") in {"partial", "failed", "cancelled", "expired"}:
+            if args.error_json:
+                print(json.dumps(Failure("job", value["status"], job=original).receipt), file=sys.stderr)
+            return 2
+        return 0
     except Exception as error:
         # Validation errors can include paths and submitted values.
-        message = str(error) if isinstance(error, (RuntimeError, TimeoutError)) else type(error).__name__
-        print(json.dumps({"error": message}), file=sys.stderr)
+        if not isinstance(error, Failure):
+            if original:
+                code = "wait_timeout" if isinstance(error, TimeoutError) else "query_failed"
+                error = Failure("query", code, job=original)
+            elif isinstance(error, ValidationError):
+                error = Failure("arguments", "invalid_options", False, action="check_options")
+            elif not client:
+                error = Failure("configuration", "client_configuration_error", False, action="check_configuration")
+            else:
+                error = Failure("client", "client_error")
+        message = str(error)
+        receipt = error.receipt
+        print(json.dumps(receipt if args.error_json else {"error": message}), file=sys.stderr)
         return 1
     finally:
         if client:

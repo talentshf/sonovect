@@ -2,6 +2,7 @@
 import argparse
 import json
 import re
+import runpy
 from pathlib import Path
 from check_os_audit import classify as classify_os
 from check_dependency_audit import classify as classify_python
@@ -114,12 +115,17 @@ def validate_configuration(config):
     return True
 
 
+def source_version():
+    # Read this checkout, not an unrelated package on the operator's PATH.
+    return runpy.run_path(str(ROOT / 'sonovect' / '_version.py'))['VERSION']
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--evidence', type=Path)
     parser.add_argument('--images', type=Path)
     parser.add_argument('--revision')
-    parser.add_argument('--version', default='0.4.0')
+    parser.add_argument('--version', default=source_version())
     parser.add_argument('--output', type=Path)
     parser.add_argument('--compose-config', type=Path, help='Resolved standard Compose JSON; environment values are never printed')
     args = parser.parse_args()

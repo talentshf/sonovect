@@ -27,6 +27,9 @@ if not math.isfinite(MAX_SECONDS) or not 0<MAX_SECONDS<=60 or DEVICE!='cuda:0':r
 REVISION='ae9e1690543ffd5c0221dc27f79834d0294cba00'
 app=FastAPI(title='Sonovect audio understanding',version=__version__)
 LOCK=threading.Lock()
+if os.getenv("SONOVECT_GPU_ADMISSION"):
+    from gpu_admission import Admission
+    LOCK=Admission("omni")
 MODEL_LOADED=False
 
 
@@ -62,7 +65,8 @@ def generate(audio,prompt,max_tokens):
 
 
 @app.get('/health')
-def health():return {'status':'ok','version':__version__,'model':MODEL,'model_revision':REVISION,'resident':MODEL_LOADED,'output':'text'}
+def health():return {'status':'ok','version':__version__,'model':MODEL,'model_revision':REVISION,'resident':MODEL_LOADED,'output':'text',
+    'scheduler':getattr(LOCK,'status',lambda:{'enabled':False})()}
 
 
 @app.post('/v1/chat/completions')

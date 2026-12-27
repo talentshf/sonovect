@@ -2,7 +2,7 @@
 
 Standard file transcription uses `SONOVECT_SERVED_MODEL` (optional explicit model ID; otherwise the configured engine's default) and `SONOVECT_SYNC_TIMEOUT` (default 120 seconds). A wait timeout preserves the task and returns its ID in `X-Sonovect-Job-ID`. Qwen defaults to 1800 idle seconds; optional alignment loads only when requested or needed for speaker attribution.
 
-Sonovect v0.3.0. Deployment selects components; jobs select execution. Jobs default to speech only. Setup writes a new mode-0600 configuration with a random token, never prints the token, and refuses overwrites.
+Sonovect v0.5.0. Deployment selects components; jobs select execution. Jobs default to speech only. Setup writes a new mode-0600 configuration with a random token, never prints the token, and refuses overwrites.
 
 ## Recommended choices
 
@@ -78,7 +78,9 @@ Allocator budgets do not equal total process VRAM. Reserve capacity for concurre
 | --- | --- | --- |
 | `SONOVECT_TOKEN` / `SONOVECT_TOKEN_FILE` | Required, mutually exclusive | Explicit token or a restricted file containing only the token; not an entire `.env` file |
 | `SONOVECT_URL` | http://127.0.0.1:8096 | Client endpoint; clients do not implicitly load `.env` |
-| `SONOVECT_MCP_INPUT_ROOT` | Unset, submissions disabled | Explicit readable input directory; resolved symlinks must remain inside it |
+| `SONOVECT_MCP_INPUT_MODE` | `restricted` with a root, otherwise `disabled` | Operator setting: `host` (authorized, no root, FFprobe with seekable `fd:`), `restricted` (valid root required), `disabled` (no file input); invalid or empty settings block uploads |
+| `SONOVECT_MCP_INPUT_ROOT` | Unset | Optional directory isolation; resolved links must stay inside. See [agent setup](agent-setup.md) |
+| `SONOVECT_GPU_ADMISSION` | Unset | Optional operator-provided GPU admission integration. Leave unset in independent builds. Any nonempty value requires a compatible `gpu_admission` module in the affected provider runtimes; missing integration fails startup, not a local fallback |
 | `SONOVECT_PROJECT`, `SONOVECT_VERSION`, `SONOVECT_REVISION` | sonovect, current version, uncommitted | Compose name and image provenance; retain accepted image digests |
 | `SONOVECT_BIND`, `SONOVECT_PORT` | 127.0.0.1, 8096 | Public API binding; preflight port ownership before changes |
 | `SONOVECT_DATA_DIR` | ./data/jobs; container /data | Writable durable queue/input directory |
@@ -272,3 +274,5 @@ When a local text service is on another Docker consumer network, add `deploy/com
 | --- | --- | --- |
 | `TRANSLATION_BACKEND_URL` | unset | Local translation backend, called only after releasing this service GPU models |
 | `TRANSLATION_BACKEND_TOKEN_FILE` | unset | Optional credential file for the local translation backend |
+
+`sonovect doctor` checks the invoking environment; `sonovect_diagnostics` checks the running MCP process. `--error-json` after the client subcommand prints a bounded failure receipt as the last stderr line. Success data and exit codes are unchanged. See [recovery](release-v0.5.0.md).

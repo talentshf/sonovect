@@ -12,6 +12,8 @@ from unittest.mock import patch
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
 from sonovect.mcp_server import create_server
+from sonovect.client import Client
+import httpx
 
 
 class Handler(BaseHTTPRequestHandler):
@@ -25,14 +27,14 @@ class Handler(BaseHTTPRequestHandler):
             content = b"1\n00:00:00,000 --> 00:00:00,500\nHello\n"
         else:
             value = ([{"key": "audio_0000", "text": "Hello", "timestamp": [[0, 500]]}]
-                     if "/result" in self.path else {"api_version": "v1", "backend": "funasr"})
+                     if "/result" in self.path else {"api_version": "v1", "backend": "funasr", "version": "0.4.1"})
             content = json.dumps(value).encode()
         if self.path == '/ready':
             from sonovect.readiness import SCOPE
             content = json.dumps({'status':'not_ready','scope':SCOPE,'code':'gpu_device_access_denied',
                                   'component':'speech.asr','available_workers':1}).encode()
         self.send_response(503 if self.path == '/ready' else 200)
-        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Type", "application/x-subrip" if "format=srt" in self.path else "application/json")
         self.end_headers()
         self.wfile.write(content)
 
@@ -45,6 +47,7 @@ class MCPTests(unittest.TestCase):
         async def check():
             params = StdioServerParameters(command=sys.executable, args=["-m", "sonovect.mcp_server"],
                 cwd=str(Path(__file__).parents[1]), env={**os.environ,
+                    "SONOVECT_MCP_INPUT_MODE": "disabled",
                     "SONOVECT_TOKEN": "protocol-test-secret",
                     "SONOVECT_URL": f"http://127.0.0.1:{http.server_port}"})
             async with stdio_client(params) as streams:
@@ -53,7 +56,11 @@ class MCPTests(unittest.TestCase):
                     self.assertEqual(info.server_info.name, "sonovect")
                     listing = await session.list_tools()
                     names = {tool.name for tool in listing.tools}
-                    self.assertEqual(names, {"sonovect_ready", "sonovect_capabilities", "sonovect_submit", "sonovect_transcribe", "sonovect_status", "sonovect_result", "sonovect_cancel", "sonovect_retry"})
+                    self.assertEqual(names, {"sonovect_diagnostics", "sonovect_ready", "sonovect_capabilities", "sonovect_submit", "sonovect_transcribe", "sonovect_status", "sonovect_result", "sonovect_cancel", "sonovect_retry"})
+                    diag = await session.call_tool("sonovect_diagnostics", {})
+                    self.assertEqual(diag.structured_content["mcp_version"], info.server_info.version)
+                    self.assertEqual(diag.structured_content["readiness"], "not_ready")
+                    self.assertEqual(diag.structured_content["server_version"], "0.4.1")
                     readiness = await session.call_tool("sonovect_ready", {})
                     self.assertFalse(readiness.is_error)
                     self.assertEqual(readiness.structured_content["code"], "gpu_device_access_denied")
@@ -69,6 +76,7 @@ class MCPTests(unittest.TestCase):
                     self.assertTrue(invalid.is_error)
                     bad = await session.call_tool("sonovect_submit", {"paths": ["/unconfigured/audio.wav"]})
                     self.assertTrue(bad.is_error)
+                    self.assertIs(json.loads(bad.content[0].text)["accepted"], False)
         try:
             asyncio.run(check())
         finally:
@@ -78,11 +86,22 @@ class MCPTests(unittest.TestCase):
 
     def test_input_root_rejects_symlinks_outside_operator_scope(self):
         async def check(root):
-            server = create_server(client=object())
             with patch.dict(os.environ, {"SONOVECT_MCP_INPUT_ROOT": str(root / "allowed")}):
+                os.environ.pop("SONOVECT_MCP_INPUT_MODE", None)
+                calls = []
+
+                def handle(request):
+                    calls.append(request.method)
+                    return httpx.Response(200, json={"max_files": 1, "max_upload_bytes": 1024})
+
+                client = Client(token="fixture", transport=httpx.MockTransport(handle))
+                self.addCleanup(client.close)
+                server = create_server(client)
                 from mcp.server.mcpserver.exceptions import ToolError
-                with self.assertRaises(ToolError):
+                with self.assertRaises(ToolError) as error:
                     await server.call_tool("sonovect_submit", {"paths": [str(root / "allowed" / "link.wav")]})
+                self.assertEqual(json.loads(str(error.exception))["code"], "outside_input_root")
+                self.assertNotIn("POST", calls)
         with TemporaryDirectory() as directory:
             root = Path(directory)
             (root / "allowed").mkdir()
@@ -92,14 +111,12 @@ class MCPTests(unittest.TestCase):
 
     def test_submit_uses_shared_track_option_without_coercing_boolean_strings(self):
         class Service:
-            def request(self, method, path):
-                from types import SimpleNamespace
-                return SimpleNamespace(json=lambda: {"max_files": 16})
-            def submit(self, paths, options, key, callback_url=None):
+            def submit(self, paths, options, key, callback_url=None, *, policy):
                 return {"selected": options.model_dump(), "callback_url": callback_url}
         async def check(root):
-            server = create_server(client=Service())
             with patch.dict(os.environ, {"SONOVECT_MCP_INPUT_ROOT": str(root)}):
+                os.environ.pop("SONOVECT_MCP_INPUT_MODE", None)
+                server = create_server(client=Service())
                 arguments = {"paths": [str(root / "input.mp4")], "audio_track": 1, "speakers": False,
                              "callback_url": "https://receiver.example/completed"}
                 value = await server.call_tool("sonovect_submit", arguments)

@@ -18,6 +18,7 @@ from sonovect import __version__
 from sonovect.api import create_app
 from sonovect.cli import main
 from sonovect.client import Client
+from sonovect.receipts import Failure
 from sonovect.config import Settings
 from sonovect.worker import Worker
 
@@ -30,6 +31,113 @@ class SpeechOnly:
 
 
 class CLIWorkflowTests(unittest.TestCase):
+    def test_lost_receipt_recovers_same_job_across_endpoints_and_restart(self):
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            settings = Settings(data_dir=root / "state", token="test-local", backend="funasr", sync_timeout=.02)
+            engine = SpeechOnly()
+            worker = Worker(settings, engine)
+            audio = root / "test.wav"
+            with wave.open(str(audio), "wb") as stream:
+                stream.setparams((1, 2, 16000, 0, "NONE", ""))
+                stream.writeframes(bytes(3200))
+            lost, posts = [], []
+
+            def handle(request):
+                response = api.request(request.method, request.url.path, content=request.content,
+                                       headers=dict(request.headers), params=request.url.params)
+                if request.method == "POST":
+                    posts.append(request.url.path)
+                    if len(posts) == 1:
+                        lost.append(response.json()["id"])
+                        raise httpx.ReadError("lost after admission")
+                return httpx.Response(response.status_code, headers=response.headers, content=response.content)
+
+            def connect():
+                return Client(token=settings.token, transport=httpx.MockTransport(handle))
+
+            with TestClient(create_app(settings)) as api:
+                first = connect()
+                with self.assertRaises(Failure) as failure:
+                    first.submit([audio], idempotency_key="operation-1")
+                self.assertIsNone(failure.exception.receipt["accepted"])
+                self.assertEqual(len(posts), 1)
+                first.close()
+            with TestClient(create_app(settings)) as api, patch.object(engine, "process", wraps=engine.process) as infer:
+                client = connect()
+                self.addCleanup(client.close)
+                with self.assertRaises(Failure) as timeout:
+                    client.transcribe(audio, idempotency_key="operation-1")
+                job = timeout.exception.receipt["job_id"]
+                self.assertEqual([job], lost)
+                self.assertEqual(timeout.exception.receipt["http_status"], 408)
+                self.assertTrue(worker.run_once())
+                self.assertEqual(client.status(job)["status"], "succeeded")
+                self.assertTrue(callable(getattr(client, "result", None)))
+                self.assertEqual(client.result(job, format="text"), "Hello.")
+                self.assertEqual(len(posts), 2)
+                self.assertEqual(client.transcribe(audio, idempotency_key="operation-1")["job_id"], job)
+                with worker.store.connect() as con:
+                    self.assertEqual(con.execute("SELECT count(*) FROM jobs").fetchone()[0], 1)
+                    con.execute("UPDATE jobs SET input_expires=0.1 WHERE id=?", (job,))
+                self.assertEqual(client.result(job)[0]["text"], "Hello.")
+                with worker.store.connect() as con:
+                    con.execute("UPDATE jobs SET expires=0.1 WHERE id=?", (job,))
+                with self.assertRaises(Failure) as expired:
+                    client.result(job)
+                self.assertEqual(expired.exception.receipt["code"], "result_expired")
+                self.assertEqual(client.submit([audio], idempotency_key="operation-1")["status"], "expired")
+                self.assertFalse(worker.run_once())
+                self.assertEqual(infer.call_count, 1)
+                new = client.submit([audio], idempotency_key="operation-2")
+                self.assertNotEqual(new["id"], job)
+                self.assertTrue(worker.run_once())
+                self.assertEqual(infer.call_count, 2)
+
+    def test_concurrent_replay_queue_and_failed_job_recovery(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from sonovect.media import MediaError
+
+        with TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            settings = Settings(data_dir=root / "state", token="test-local", backend="funasr", max_queued=1)
+            engine = SpeechOnly()
+            worker = Worker(settings, engine)
+            audio = root / "input.wav"
+            with wave.open(str(audio), "wb") as stream:
+                stream.setparams((1, 2, 16000, 0, "NONE", ""))
+                stream.writeframes(bytes(3200))
+            with TestClient(create_app(settings)) as api:
+                def handle(request):
+                    response = api.request(request.method, request.url.path, content=request.content,
+                                           headers=dict(request.headers))
+                    return httpx.Response(response.status_code, headers=response.headers, content=response.content)
+
+                client = Client(token=settings.token, transport=httpx.MockTransport(handle))
+                self.addCleanup(client.close)
+                with ThreadPoolExecutor(max_workers=2) as pool:
+                    jobs = list(pool.map(lambda key: client.submit([audio], idempotency_key=key), ["op", "op"]))
+                job = jobs[0]["id"]
+                self.assertEqual(jobs[1]["id"], job)
+                with self.assertRaises(Failure) as full:
+                    client.submit([audio], idempotency_key="next")
+                self.assertEqual((full.exception.receipt["code"], full.exception.receipt["retry_after"]), ("queue_full", 2))
+                with patch("sonovect.worker.prepare_media", side_effect=MediaError("media_decode_failed")) as decode:
+                    self.assertTrue(worker.run_once())
+                    self.assertEqual(decode.call_count, 1)
+                with self.assertRaises(Failure) as failed:
+                    client.transcribe(audio, idempotency_key="op")
+                receipt = failed.exception.receipt
+                self.assertEqual((receipt["job_id"], receipt["accepted"], receipt["http_status"]), (job, True, 503))
+                self.assertEqual(client.status(job)["sources"][0]["error"], "media_decode_failed")
+                with worker.store.connect() as con:
+                    self.assertEqual(con.execute("SELECT count(*) FROM jobs").fetchone()[0], 1)
+                    con.execute("UPDATE jobs SET input_expires=0.1 WHERE id=?", (job,))
+                with self.assertRaises(Failure) as expired:
+                    client.control(job, "retry")
+                self.assertEqual(expired.exception.receipt["code"], "input_expired_submit_new_job")
+                self.assertFalse(worker.run_once())
+
     def test_submission_polling_layers_formats_and_verified_export(self):
         with TemporaryDirectory() as temporary:
             root = Path(temporary)

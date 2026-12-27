@@ -45,8 +45,12 @@ SEGMENT_PADDING_MS = int(os.getenv("SEGMENT_PADDING_MS", "1000"))
 MIN_TEXT_DENSITY = float(os.getenv("MIN_TEXT_DENSITY_PER_SPEECH_SECOND", "0.2"))
 
 app = FastAPI(title="Sonovect speech coordinator", version=APP_VERSION)
+control_tokens = {}
+if os.getenv("SONOVECT_GPU_ADMISSION"):
+    from gpu_admission import install_control
+    control_tokens = install_control(app)
 from provider_auth import ServiceAuth
-app.add_middleware(ServiceAuth,token=os.getenv("SONOVECT_TOKEN",""))
+app.add_middleware(ServiceAuth,token=os.getenv("SONOVECT_TOKEN",""),control_tokens=control_tokens)
 STARTED_AT = time.time()
 GPU_PIPELINE_LOCK = asyncio.Lock()
 

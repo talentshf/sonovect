@@ -13,7 +13,7 @@ One configured service can supply standard application interfaces and agent tool
 | Hugging Face InferenceClient | HTTP root + `/models/ast-audioset` | Uploaded audio or supported base64 input, AudioSet scores |
 | Home Assistant | Host and port of the optional Wyoming bridge | Default10300; trusted local network, no protocol authentication |
 | DashScope file application | Service root + `/api/v1` | Explicitly enabled controlled-URL asynchronous file protocol |
-| CLI / MCP agent | `SONOVECT_URL` = service root; protected `SONOVECT_TOKEN_FILE` | `sonovect` / `sonovect-mcp`; MCP also needs `SONOVECT_MCP_INPUT_ROOT` |
+| CLI / MCP agent | `SONOVECT_URL` = service root; protected `SONOVECT_TOKEN_FILE` | `sonovect` / `sonovect-mcp`; MCP local uploads follow [operator policy](agent-setup.md) |
 | Custom workflow | `POST /v1/jobs`, `GET /v1/jobs/{id}/events` and artifacts | Upload once, keep the job ID, wait or reconnect |
 
 For example, an OpenAI-compatible application uses `http://127.0.0.1:8096/v1` and the operator's API key. CLI/MCP use the root `http://127.0.0.1:8096` instead. Remote deployments should use their configured TLS endpoint. Keep credentials in the consuming product's native secret store; do not place them in URLs. Bearer authentication applies to HTTP/WebSocket APIs; Deepgram's Token scheme is also accepted for its adapter. The optional Wyoming bridge is a separate trusted-network interface.
@@ -29,7 +29,7 @@ Audio-input Chat Completions currently supports one user message containing one 
 | 你想怎么使用 | 填什么或选什么 | 得到的结果 |
 | --- | --- | --- |
 | 在软件里配置转写 | 选 OpenAI 兼容接口，基址填“服务地址＋`/v1`”，填原生保存的密钥及模型 | 文字、时间、字幕；功能取决于软件本身支持 |
-| 让智能体处理录音 | 安装同版客户端和技能，配置 CLI（命令行）或 MCP（模型上下文协议） | 转写、翻译、说话人、分析等组合选项 |
+| 让智能体处理录音 | 安装同版客户端和技能，由宿主按授权配置 CLI 或 MCP 文件入口 | 转写、翻译、说话人、分析等组合选项 |
 | 接入长录音应用 | 可选百炼兼容连接，或原生任务接口 | 后台任务、原任务号恢复、结果导出 |
 | 接入实时工具 | 配置 OpenAI 实时、Deepgram（语音接口）或 FunASR（离线语音协议）地址 | 发送一段、返回一段；共享引擎没有逐词修订草稿 |
 | 接入家庭设备 | 添加 Wyoming（本地语音协议）主机和端口，默认10300 | 可信内网语音识别，共用已有模型 |
@@ -40,4 +40,4 @@ Audio-input Chat Completions currently supports one user message containing one 
 
 短语音直接响应，长任务按同一任务号等待事件或查询，流式输出返回真实完成的片段。主动完成回调必须配置接收方和允许域名，不能把已有回调能力当成已经唤醒智能体。所有支持范围以本次部署的能力查询为准；未实现的厂商选项明确拒绝。
 
-[中文用法](usage.zh-CN.md) · [完整配置](configuration.zh-CN.md) · [智能体接入](agent-setup.zh-CN.md) · [当前版本范围](release-v0.4.0.md)
+[中文用法](usage.zh-CN.md) · [完整配置](configuration.zh-CN.md) · [智能体接入](agent-setup.zh-CN.md) · [当前版本范围](release-v0.5.0.md)

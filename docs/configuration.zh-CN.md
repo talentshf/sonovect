@@ -4,7 +4,7 @@
 
 可选的[标准异步文件转写接口](filetrans-compatibility.zh-CN.md)默认关闭。`SONOVECT_COMPAT_MODEL` 为单个模型名，`SONOVECT_COMPAT_PUBLIC_URL` 为对外 HTTPS 加密地址，`SONOVECT_COMPAT_INPUT_HOSTS` 为逗号分隔的输入域名精确列表；三项均默认不设置。`SONOVECT_COMPAT_SIGNING_KEY_FILE` 为进程内独立持久签名文件，`SONOVECT_COMPAT_SIGNING_KEY_HOST_FILE` 为可选容器覆盖方案所用的宿主文件。`SONOVECT_COMPAT_DOWNLOAD_TIMEOUT` 默认 300 秒，`SONOVECT_COMPAT_LINK_SECONDS` 默认 3600 秒，`SONOVECT_COMPAT_MAX_QUEUED` 默认 32 个排队及处理中任务。详细权限、组合部署和恢复规则见接口说明。
 
-Sonovect v0.3.0。部署时选组件，任务时选是否运行；默认任务只转写。配置生成器不安装宿主依赖、不启动服务、不覆盖已有文件；凭据仅写入权限0600的新配置，不打印。
+Sonovect v0.5.0。部署时选组件，任务时选是否运行；默认任务只转写。配置生成器不安装宿主依赖、不启动服务、不覆盖已有文件；凭据仅写入权限0600的新配置，不打印。
 
 ## 推荐组合
 
@@ -81,7 +81,9 @@ python scripts/prepare_deployment.py --compose deploy/compose.yml --verify-only 
 | --- | --- | --- |
 | `SONOVECT_TOKEN` / `SONOVECT_TOKEN_FILE` | 必填，二选一 | 非占位令牌或明确的受限文件；不得同时设置。不要提交到版本库 |
 | `SONOVECT_URL` | `http://127.0.0.1:8096` | 客户端连接地址；跨不可信网络应通过 HTTPS（加密传输）入口 |
-| `SONOVECT_MCP_INPUT_ROOT` | 未设置，禁止提交 | MCP进程可读的绝对目录；解析符号链接后仍须在此目录内 |
+| `SONOVECT_MCP_INPUT_MODE` | 有根目录时受限，否则关闭 | 由接入端设置：`host` 须获授权、无根目录且 FFprobe 支持可定位的 `fd:`；`restricted` 须有有效目录；`disabled` 关闭文件输入。空值或错误配置阻止上传 |
+| `SONOVECT_MCP_INPUT_ROOT` | 未设置 | 可选目录隔离，解析符号链接后仍须在此目录内，详见[接入说明](agent-setup.zh-CN.md) |
+| `SONOVECT_GPU_ADMISSION` | 未设置 | 可选的部署方显卡调度扩展。独立构建留空。任何非空值都要求相关提供方运行环境具备兼容的 `gpu_admission` 模块；缺失时启动失败，不降级为本地调度 |
 | `SONOVECT_PROJECT`、`SONOVECT_VERSION`、`SONOVECT_REVISION` | `sonovect`、当前版本、`uncommitted` | Compose项目名、镜像版本和来源提交；验收与恢复应固定实际镜像摘要 |
 | `SONOVECT_BIND`、`SONOVECT_PORT` | `127.0.0.1`、`8096` | 监听地址与空闲端口；变更前确认端口占用 |
 | `SONOVECT_DATA_DIR` | `./data/jobs`，容器`/data` | 工作进程可写的持久目录 |
@@ -256,3 +258,5 @@ Wyoming（本地语音设备协议）桥接为可选安装项：`sonovect[wyomin
 | --- | --- | --- |
 | `TRANSLATION_BACKEND_URL` | unset | 本地翻译模型上游；确认释放本服务显卡模型后再调用 |
 | `TRANSLATION_BACKEND_TOKEN_FILE` | unset | 本地翻译上游的可选凭据文件 |
+
+`sonovect doctor` 检查当前终端，`sonovect_diagnostics` 检查运行中的 MCP 进程。客户端子命令后使用 `--error-json`，失败时标准错误最后一行给出脱敏回执；成功输出和退出码不变。见[恢复规则](release-v0.5.0.md)。

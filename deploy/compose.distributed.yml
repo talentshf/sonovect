@@ -39,28 +39,28 @@ x-environment: &environment
 services:
   api:
     <<: *runtime
-    image: sonovect:${SONOVECT_VERSION:-0.4.0}
-    build: {context: .., target: core, args: {VERSION: '${SONOVECT_VERSION:-0.4.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
+    image: sonovect:${SONOVECT_VERSION:-0.5.0}
+    build: {context: .., target: core, args: {VERSION: '${SONOVECT_VERSION:-0.5.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
     environment: *environment
-    volumes: [jobs:/data]
+    volumes: ['jobs:/data']
     ports: ['${SONOVECT_BIND:-127.0.0.1}:${SONOVECT_PORT:-8096}:8096']
     depends_on: {worker: {condition: service_healthy}}
   worker:
     <<: *runtime
-    image: sonovect-funasr:${SONOVECT_VERSION:-0.4.0}
-    build: {context: .., target: funasr-worker, args: {VERSION: '${SONOVECT_VERSION:-0.4.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
+    image: sonovect-funasr:${SONOVECT_VERSION:-0.5.0}
+    build: {context: .., target: funasr-worker, args: {VERSION: '${SONOVECT_VERSION:-0.5.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
     environment:
       <<: *environment
       MODELSCOPE_CACHE: /models/modelscope
       MODELSCOPE_OFFLINE: ${SONOVECT_MODELS_OFFLINE:-1}
       HF_HOME: /models/huggingface
-    volumes: [jobs:/data, models:/models]
+    volumes: ['jobs:/data', 'models:/models']
 
   speech-events:
     <<: *runtime
     profiles: [events]
-    image: sonovect-events:${SONOVECT_VERSION:-0.4.0}
-    build: {context: .., dockerfile: providers/speech/event-worker/Dockerfile, args: {VERSION: '${SONOVECT_VERSION:-0.4.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
+    image: sonovect-events:${SONOVECT_VERSION:-0.5.0}
+    build: {context: .., dockerfile: providers/speech/event-worker/Dockerfile, args: {VERSION: '${SONOVECT_VERSION:-0.5.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
     environment:
       SONOVECT_MODELS_OFFLINE: ${SONOVECT_MODELS_OFFLINE:-1}
       SOUND_EVENT_MODEL_ROOT: ${SOUND_EVENT_MODEL_ROOT:-}
@@ -68,7 +68,7 @@ services:
       SOUND_EVENT_TOP_K: ${SOUND_EVENT_TOP_K:-5}
       SOUND_EVENT_WINDOW_SECONDS: ${SOUND_EVENT_WINDOW_SECONDS:-10}
       SOUND_EVENT_THREADS: ${SOUND_EVENT_THREADS:-2}
-    volumes: [event-models:/models]
+    volumes: ['event-models:/models']
   speech-sound:
     <<: *runtime
     deploy:
@@ -77,11 +77,11 @@ services:
           devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
     shm_size: 4gb
     profiles: [voice]
-    image: sonovect-sound:${SONOVECT_VERSION:-0.4.0}
+    image: sonovect-sound:${SONOVECT_VERSION:-0.5.0}
     build:
       context: ..
       dockerfile: providers/speech/moss-worker/Dockerfile
-      args: {VERSION: '${SONOVECT_VERSION:-0.4.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}', MOSS_AUDIO_COMMIT: 5cbb1d823937cd5b5de3d8fa4d3a7253ebd3b883}
+      args: {VERSION: '${SONOVECT_VERSION:-0.5.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}', MOSS_AUDIO_COMMIT: 5cbb1d823937cd5b5de3d8fa4d3a7253ebd3b883}
     environment:
       MOSS_MODEL_ROOT: ${MOSS_MODEL_ROOT:-}
       SONOVECT_MODELS_OFFLINE: ${SONOVECT_MODELS_OFFLINE:-1}
@@ -98,13 +98,13 @@ services:
       MOSS_AUDIO_REVISION: ${MOSS_AUDIO_REVISION:-6907a499dc0e87cc77c8ae0fe23fd0eb5476a02d}
       MOSS_DEVICE: ${MOSS_DEVICE:-cuda:0}
       MOSS_MIN_FREE_GIB: ${MOSS_MIN_FREE_GIB:-10}
-    volumes: [sound-models:/models]
+    volumes: ['sound-models:/models']
 
   speech-vocal:
     <<: *runtime
     profiles: [vocal-cpu]
-    image: sonovect-vocal:${SONOVECT_VERSION:-0.4.0}
-    build: {context: .., target: vocal-worker, args: {VERSION: '${SONOVECT_VERSION:-0.4.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
+    image: sonovect-vocal:${SONOVECT_VERSION:-0.5.0}
+    build: {context: .., target: vocal-worker, args: {VERSION: '${SONOVECT_VERSION:-0.5.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
     cpus: 2
     mem_limit: 6g
     environment:
@@ -112,13 +112,13 @@ services:
       VOCAL_MODEL_ROOT: ${VOCAL_MODEL_ROOT:-}
       VOCAL_THREADS: ${VOCAL_THREADS:-2}
       VOCAL_WINDOW_SECONDS: ${VOCAL_WINDOW_SECONDS:-10}
-    volumes: [vocal-models:/models]
+    volumes: ['vocal-models:/models']
 
   speech-measurements:
     <<: *runtime
     profiles: [measurements]
-    image: sonovect-measurements:${SONOVECT_VERSION:-0.4.0}
-    build: {context: .., target: measurements-worker, args: {VERSION: '${SONOVECT_VERSION:-0.4.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
+    image: sonovect-measurements:${SONOVECT_VERSION:-0.5.0}
+    build: {context: .., target: measurements-worker, args: {VERSION: '${SONOVECT_VERSION:-0.5.0}', REVISION: '${SONOVECT_REVISION:-uncommitted}'}}
     cpus: ${MEASUREMENTS_CPU_LIMIT:-2}
     mem_limit: ${MEASUREMENTS_MEMORY_LIMIT:-2g}
     pids_limit: 256

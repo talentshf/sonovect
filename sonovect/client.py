@@ -1,5 +1,4 @@
 """Shared HTTP client for CLI and MCP; no host-specific credential lookup."""
-from contextlib import ExitStack
 from pathlib import Path
 import hashlib
 import json
@@ -7,7 +6,10 @@ import math
 import os
 import time
 import httpx
+
+from .inputs import inputs, Policy, validate_arguments
 from .models import Options
+from .receipts import Failure, WaitTimeout, job_id, rejection, response_job, transport_failure
 from .auth import token_from_env
 from .store import TERMINAL
 
@@ -24,38 +26,58 @@ class Client:
     def close(self):
         self.http.close()
 
-    def request(self, method, path, **kwargs):
-        response = self.http.request(method, path, **kwargs)
-        if response.is_error:
-            # Do not echo response bodies, input data, tokens or server URLs.
-            try:
-                value = response.json()
-                code = value.get("code") or (value.get("error") or {}).get("code", "request_failed")
-            except ValueError:
-                code = "request_failed"
-            job_id = response.headers.get("x-sonovect-job-id", "")
-            import re
-            recovery = f"; job_id={job_id}" if re.fullmatch(r"[a-f0-9]{32}", job_id) else ""
-            raise RuntimeError(f"HTTP {response.status_code}: {code}{recovery}")
-        return response
+    def request(self, method, path, *, stage="query", **kwargs):
+        job = job_id(path.split("/")[3]) if path.startswith("/v1/jobs/") else None
+        try:
+            with self.http.stream(method, path, **kwargs) as response:
+                if stage == "submit":
+                    job = response_job(response)
+                try:
+                    response.read()
+                except httpx.HTTPError:
+                    raise Failure("response", "response_interrupted", job=job) from None
+                if not response.is_success:
+                    raise rejection(response, job, stage)
+                return response
+        except httpx.HTTPError as error:
+            raise transport_failure(error, stage, job) from None
 
-    def transcribe(self, path, *, model=None, language=None, prompt="", idempotency_key=None):
-        if model is None:
-            choices = self.request("GET", "/v1/models").json()["data"]
+    def _transcription_model(self):
+        try:
+            choices = self.request("GET", "/v1/models", stage="preflight").json()["data"]
             choices = [x for x in choices if "transcription" in x.get("sonovect", {}).get("tasks", ["transcription"])]
-            if len(choices) != 1:
-                raise ValueError("select_transcription_model")
-            model = choices[0]["id"]
-        fields = {"model": model, "response_format": "json"}
-        if language:
-            fields["language"] = language
-        if prompt:
-            fields["prompt"] = prompt
-        with Path(path).open("rb") as audio:
-            response = self.request("POST", "/v1/audio/transcriptions", data=fields,
+            if len(choices) != 1 or not isinstance(choices[0]["id"], str) or not choices[0]["id"].strip():
+                raise ValueError
+            return choices[0]["id"]
+        except (KeyError, TypeError, ValueError, AttributeError, RecursionError):
+            raise Failure("preflight", "select_transcription_model", False, action="check_service") from None
+
+    def transcribe(self, path, *, model=None, language=None, prompt="", idempotency_key=None, policy=Policy("cli")):
+        validate_arguments([path], idempotency_key)
+        try:
+            Options(language=language, context=prompt)
+            if model is not None and (not isinstance(model, str) or not model.strip()):
+                raise ValueError
+        except ValueError:
+            raise Failure("arguments", "invalid_options", False, action="check_options") from None
+        with inputs(self, [path], policy) as (audio,):
+            fields = {"model": model or self._transcription_model(), "response_format": "json"}
+            if language:
+                fields["language"] = language
+            if prompt:
+                fields["prompt"] = prompt
+            audio.check()
+            response = self.request("POST", "/v1/audio/transcriptions", stage="submit", data=fields,
                 files={"file": ("audio", audio, "application/octet-stream")},
                 headers={"Idempotency-Key": idempotency_key} if idempotency_key else {})
-        return {"text": response.json()["text"], "job_id": response.headers.get("x-sonovect-job-id")}
+        job = response_job(response)
+        try:
+            text = response.json()["text"]
+            if not isinstance(text, str):
+                raise ValueError
+        except (TypeError, KeyError, ValueError, RecursionError):
+            raise Failure("response", "invalid_transcription_result", job=job) from None
+        return {"text": text, "job_id": job}
 
     def readiness(self, details=False):
         """Only a validated readiness 503 is a report rather than a request error."""
@@ -109,50 +131,104 @@ class Client:
         except (ValueError, TypeError, KeyError):
             raise RuntimeError("invalid_readiness_response") from None
 
-    def submit(self, paths, options=None, idempotency_key=None, callback_url=None):
+    def submit(self, paths, options=None, idempotency_key=None, callback_url=None, *, policy=Policy("cli")):
         selected = options or Options()
-        if not paths:
-            raise ValueError("At least one audio file is required")
-        with ExitStack() as stack:
-            files = [("files", ("audio.wav", stack.enter_context(Path(path).open("rb")), "application/octet-stream")) for path in paths]
+        paths = list(paths)
+        validate_arguments(paths, idempotency_key, callback_url)
+        with inputs(self, paths, policy, selected.audio_track) as batch:
+            files = [("files", ("audio.wav", audio, "application/octet-stream")) for audio in batch]
             headers = {"Idempotency-Key": idempotency_key} if idempotency_key else {}
             fields = {"options": json.dumps(selected.wire(), separators=(",", ":"))}
             if callback_url:
                 fields["callback_url"] = callback_url
-            return self.request("POST", "/v1/jobs", files=files, data=fields, headers=headers).json()
+            response = self.request("POST", "/v1/jobs", stage="submit", files=files, data=fields, headers=headers)
+        return self._job(response, response_job(response))
+
+    @staticmethod
+    def _job(response, expected):
+        try:
+            value = response.json()
+            received = job_id(value.get("id"))
+            if not received or (expected and expected != received):
+                raise ValueError
+            expected = received
+            if value["status"] not in TERMINAL | {"queued", "running"}:
+                raise ValueError
+            return value
+        except (AttributeError, ValueError, TypeError, KeyError, RecursionError):
+            raise Failure("response", "invalid_job_response", job=expected) from None
 
     def status(self, job_id):
-        return self.request("GET", f"/v1/jobs/{job_id}").json()
+        return self._job(self.request("GET", f"/v1/jobs/{job_id}"), job_id)
+
+    def control(self, job, command):
+        if not job_id(job) or command not in ("cancel", "retry"):
+            raise Failure("arguments", "invalid_arguments", False, action="check_options")
+        return self._job(self.request("POST", f"/v1/jobs/{job}/{command}"), job)
+
+    def result(self, job, layer="result", format="json"):
+        """Read an existing artifact; this method never submits or retries."""
+        if (not job_id(job) or layer not in {"result", "analysis", "translation", "manifest", "evidence", "attempts", "notification"}
+                or format not in {"json", "text", "srt"} or (layer != "result" and format != "json")):
+            raise Failure("arguments", "invalid_arguments", False, action="check_options")
+        response = self.request("GET", f"/v1/jobs/{job}/{layer}", params={"format": format} if layer == "result" else {})
+        if format != "json":
+            media_type = response.headers.get("content-type", "").partition(";")[0].strip().lower()
+            expected = "text/plain" if format == "text" else "application/x-subrip"
+            if media_type != expected:
+                raise Failure("response", "invalid_job_response", job=job)
+            return response.text
+        try:
+            value = response.json()
+            if layer == "result" and (not isinstance(value, list) or any(
+                    not isinstance(row, dict) or not isinstance(row.get("text"), str) for row in value)):
+                raise ValueError
+            return value
+        except (ValueError, RecursionError):
+            raise Failure("response", "invalid_job_response", job=job) from None
 
     def wait(self, job_id, timeout=7200):
         if not math.isfinite(timeout) or timeout <= 0:
             raise ValueError("Wait timeout must be finite and positive")
         deadline = time.monotonic() + timeout
-        value = self.status(job_id)
+        terminal_events = {"job." + state for state in TERMINAL}
+
+        def remaining():
+            budget = deadline - time.monotonic()
+            if budget <= 0:
+                raise WaitTimeout("wait", "wait_timeout", job=job_id)
+            return budget
+
+        def current():
+            return self._job(self.request("GET", f"/v1/jobs/{job_id}", timeout=remaining(), stage="wait"), job_id)
+
+        value = current()
         if value["status"] in TERMINAL:
             return value
         try:
-            with self.http.stream("GET", f"/v1/jobs/{job_id}/events", headers={"Accept":"text/event-stream"},
-                                  timeout=httpx.Timeout(timeout,read=min(20,timeout))) as response:
+            budget = remaining()
+            with self.http.stream("GET", f"/v1/jobs/{job_id}/events", headers={"Accept": "text/event-stream"},
+                                  timeout=httpx.Timeout(budget, read=min(20, budget))) as response:
                 if response.status_code != 200:
-                    raise RuntimeError(f"wait_unavailable; job_id={job_id}")
+                    raise Failure("wait", "wait_unavailable", job=job_id, http_status=response.status_code)
                 for line in response.iter_lines():
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError(f"Job {job_id} is still processing; query the same job ID")
-                    if line.startswith("event: ") and line[7:] in {"job.succeeded","job.partial","job.failed","job.cancelled","job.expired"}:
-                        return self.status(job_id)
-                    if line.startswith("data: "):
-                        if len(line)>131072:continue
-                        event=json.loads(line[6:])
-                        if event.get("type") in {"job.succeeded","job.partial","job.failed","job.cancelled","job.expired"}:
-                            return self.status(job_id)
+                    remaining()
+                    if line.startswith("event: ") and line[7:] in terminal_events:
+                        return current()
+                    if line.startswith("data: ") and len(line) <= 131072:
+                        event = json.loads(line[6:])
+                        if not isinstance(event, dict):
+                            raise ValueError
+                        if event.get("type") in terminal_events:
+                            return current()
         except httpx.TimeoutException:
-            raise TimeoutError(f"Job {job_id} is still processing; query the same job ID") from None
-        except httpx.HTTPError:
-            raise RuntimeError(f"wait_connection_failed; job_id={job_id}") from None
-        value=self.status(job_id)
-        if value["status"] in TERMINAL:return value
-        raise RuntimeError(f"wait_interrupted; job_id={job_id}")
+            raise WaitTimeout("wait", "wait_timeout", job=job_id) from None
+        except (httpx.HTTPError, ValueError, RecursionError, TypeError):
+            raise Failure("wait", "wait_connection_failed", job=job_id) from None
+        value = current()
+        if value["status"] in TERMINAL:
+            return value
+        raise Failure("wait", "wait_interrupted", job=job_id)
 
     def export(self, job_id, directory):
         manifest = self.request("GET", f"/v1/jobs/{job_id}/manifest").json()
@@ -175,3 +251,37 @@ class Client:
         path.write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n")
         os.chmod(path, 0o600)
         return manifest
+
+
+def diagnostics(client, *, mcp_policy=None):
+    """Local installation and read-only service checks; no path or capability mutation."""
+    from importlib.metadata import PackageNotFoundError, version
+    import re
+    from . import __version__
+    from .inputs import probe_binary
+
+    def release(value):
+        return value if isinstance(value, str) and re.fullmatch(r"[0-9]{1,6}(?:\.[0-9]{1,6}){2}", value) else None
+
+    try:
+        installed = release(version("sonovect"))
+    except PackageNotFoundError:
+        installed = None
+    policy = mcp_policy or Policy.configured()
+    probe = bool(probe_binary())
+    result = dict(installed_version=installed, client_version=__version__,
+                  mcp_version=__version__ if mcp_policy else None, server_version=None,
+                  input_mode=policy.mode, probe="ffprobe_fd" if probe else "unavailable",
+                  input_configured=policy.mode == "restricted" or (policy.mode == "host" and probe),
+                  readiness="unknown", model_inference_verified=False)
+    if client:
+        try:
+            caps = client.request("GET", "/v1/capabilities", timeout=8).json()
+            result["server_version"] = release(caps.get("version"))
+        except (Failure, ValueError, AttributeError, RecursionError):
+            pass
+        try:
+            result["readiness"] = client.readiness()["status"]
+        except RuntimeError:
+            pass
+    return result

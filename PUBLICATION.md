@@ -1,6 +1,8 @@
 # Releases / 发行
 
-Latest maintenance release: [v0.4.1](docs/release-v0.4.1.md), including the OpenSSL security backports and compatible dependency updates. 最新维护版本包含加密库安全修复和兼容依赖更新。
+[0.5.0 source and migration / 源码与迁移](docs/release-v0.5.0.md). Source defaults are not proof of publication or deployment. 构建默认值不代表已发布或已部署。
+
+Previous maintenance release: [v0.4.1](docs/release-v0.4.1.md), including the OpenSSL security backports and compatible dependency updates. 最新维护版本包含加密库安全修复和兼容依赖更新。
 
 **v0.4.0 is the speech processing service-center release.** It includes the product introduction, documented standard interfaces, client, deployment recipes and standalone skill. See the [release guide](docs/release-v0.4.0.md) for features, upgrade guidance and verification boundaries.
 

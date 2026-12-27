@@ -1,6 +1,6 @@
 # 使用与结果读取
 
-Sonovect v0.3.0。先配置服务入口 `SONOVECT_URL`，认证二选一：令牌环境变量或仅含令牌的 `SONOVECT_TOKEN_FILE`；客户端不自动读取部署配置。先用 `sonovect capabilities` 检查能力。
+Sonovect v0.5.0。先配置服务入口 `SONOVECT_URL`，认证二选一：令牌环境变量或仅含令牌的 `SONOVECT_TOKEN_FILE`；客户端不自动读取部署配置。先用 `sonovect capabilities` 检查能力。
 
 | 选项 | 默认 | 作用 |
 | --- | --- | --- |
@@ -71,3 +71,5 @@ sonovect retry JOB_ID
 最多八路声道分别生成独立来源键、文字、原始时间和声道编号，不把声道当作说话人。字幕有真实词时间时据此切成可读片段，否则沿用真实语音片段；翻译字幕只沿用原语音片段时间，不伪造译词定位。原文与译文分别读取，失败的翻译可单独重试。
 
 本地翻译模型与识别共享显卡时，将 `SONOVECT_TRANSLATION_URL` 指向识别协调器的 `/translation/v1`，以 `TRANSLATION_BACKEND_URL` 配置实际文本模型的标准 `/v1` 地址。协调器串行调度并确认释放本服务的识别/声音模型后再翻译，避免显存预约互相等待；普通转写仍按驻留时长配置。外部独立计算资源继续直连标准翻译上游。
+
+用 `sonovect doctor` 或运行中连接的 `sonovect_diagnostics` 排查文件接入。`--error-json` 将错误回执写入标准错误。遇到 408 或 503 也先查原编号，见[恢复说明](release-v0.5.0.md)。

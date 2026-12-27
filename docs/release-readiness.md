@@ -1,6 +1,6 @@
 # Release scope
 
-Sonovect v0.4.0 provides with standard transcription/translation/audio-question APIs, shared-model realtime transcription, durable native jobs, documented protocol adapters and one staged `audio-analysis-v1` contract. Public distribution status is recorded in [PUBLICATION.md](../PUBLICATION.md).
+Sonovect v0.5.0 source provides standard transcription/translation/audio-question APIs, shared-model realtime transcription, durable native jobs, documented protocol adapters and one staged `audio-analysis-v1` contract. Public distribution status is recorded in [PUBLICATION.md](../PUBLICATION.md).
 
 | Area | Maintained reference |
 | --- | --- |

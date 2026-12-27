@@ -11,7 +11,14 @@ all jobs in one installation: this is a single trust-domain service. Use separat
 installations for separate trust domains. Default recipes bind the API to
 localhost; use TLS, authentication and request limits at a reverse proxy when
 serving a wider network. Model ports must remain private. The stdio MCP client
-accepts uploads only below its explicitly configured input root.
+disables local uploads by default. A configured root retains directory isolation.
+`host` removes that boundary: use only with prior per-file authorization or an
+explicitly authorized isolated process. It does not inherit another tool's sandbox.
+Keep sharing and session checks in the host. Only return data to the authorized
+caller. Media probing, a task ID and service readiness are not access grants.
+Do not route a timeout, unknown admission or a job failure to another service.
+
+中文：MCP 默认关闭本地上传，旧目录限制保留。`host` 不继承其他工具的沙箱，只能用于逐次核验授权的宿主或明确授权的隔离进程。宿主核对发送者、会话、附件及回传对象。媒体探测、任务号和服务就绪不等于授权；超时、受理未知或任务失败不得改走其他服务。
 
 Uploads have aggregate byte/count limits, content-based probing, decoded-duration
 and decoder-time bounds. Original filenames and arbitrary server filesystem
@@ -26,7 +33,7 @@ and no-new-privileges. They are not system-login or host-administration images.
 
 ## Current dependency and OS checks
 
-Sonovect v0.4.0 retains the reviewed role-specific file-runtime locks for Linux amd64/Python3.12: Torch2.14.1
+The source configuration retains the reviewed role-specific file-runtime locks for Linux amd64/Python3.12: Torch2.14.1
 (CPU or official cu132), CPU TorchAudio2.11.0, Transformers5.20.2,
 FunASR1.4.16 and ModelScope1.40.2. MOSS is an explicitly identified derived
 inference package. Demo UI frameworks are not installed by maintained recipes.

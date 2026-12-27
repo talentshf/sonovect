@@ -98,6 +98,9 @@ class LazyModelManager:
     def __init__(self) -> None:
         self._lock = threading.RLock()
         self._admission_lock = threading.Lock()
+        if os.getenv("SONOVECT_GPU_ADMISSION"):
+            from gpu_admission import Admission
+            self._admission_lock = Admission("qwen")
         self._model: Optional[Any] = None
         self._alignment_runtime = None
         self._last_used = 0.0
@@ -564,6 +567,7 @@ async def health() -> dict[str, Any]:
         "gpu_access": access,
         "manager": manager.status(),
         "resource_contract": manager._stage.status(),
+        "scheduler": getattr(manager._admission_lock, "status", lambda: {"enabled": False})(),
         "context": {
             "strategy": "configured-terms-plus-same-speaker-rolling-v1",
             "default_configured": bool(DEFAULT_CONTEXT),
@@ -594,8 +598,17 @@ async def load_models() -> dict[str, Any]:
 async def unload_models() -> dict[str, Any]:
     if manager._busy:
         raise HTTPException(status_code=409, detail="GPU computation active")
-    await asyncio.to_thread(manager.unload)
-    return {"status": "unloaded", "manager": manager.status()}
+    def release():
+        if not manager._lock.acquire(blocking=False):
+            raise HTTPException(status_code=409, detail="GPU computation active")
+        try:
+            manager.unload()
+            from gpu_release import release_idle_cuda
+            return release_idle_cuda(torch, DEVICE)["confirmed"]
+        finally:
+            manager._lock.release()
+    confirmed = await asyncio.to_thread(release)
+    return {"status": "unloaded" if confirmed else "release_failed", "manager": manager.status()}
 
 
 async def _recognize(files, language="auto", use_itn=True, ban_emo_unk=True, context="", segment_plan=None,

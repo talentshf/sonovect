@@ -18,6 +18,7 @@
     "SEGMENT_MERGE_GAP_MS": "3000",
     "SEGMENT_PADDING_MS": "1000",
     "SEGMENT_TARGET_MS": "30000",
+    "SONOVECT_GPU_ADMISSION": null,
     "SONOVECT_TOKEN": "",
     "SONOVECT_TRANSLATION_MODEL": null,
     "SOUND_ENABLED": "false",
@@ -57,7 +58,8 @@
     "QWEN_MAX_BATCH_SIZE": "1",
     "QWEN_MAX_NEW_TOKENS": "2048",
     "QWEN_MIN_FREE_GIB": "6",
-    "QWEN_ROLLING_CONTEXT_CHARS": "0"
+    "QWEN_ROLLING_CONTEXT_CHARS": "0",
+    "SONOVECT_GPU_ADMISSION": null
   },
   "moss-worker": {
     "GPU_CAPACITY_WAIT_SECONDS": "360",
@@ -98,6 +100,7 @@
     "OMNI_DEVICE": "cuda:0",
     "OMNI_MAX_SECONDS": "60",
     "OMNI_MODEL_CACHE": "/models/omni",
-    "OMNI_SERVED_MODEL": "qwen2.5-omni"
+    "OMNI_SERVED_MODEL": "qwen2.5-omni",
+    "SONOVECT_GPU_ADMISSION": null
   }
 }

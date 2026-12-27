@@ -2,17 +2,20 @@
 name: sonovect
 
 x-core: &core
-  image: ${SONOVECT_IMAGE:-sonovect:0.3.0}
+  image: ${SONOVECT_IMAGE:-sonovect:${SONOVECT_VERSION:-0.5.0}}
   build:
     context: ..
     target: core
+    args: &build_args
+      VERSION: ${SONOVECT_VERSION:-0.5.0}
+      REVISION: ${SONOVECT_REVISION:-uncommitted}
   env_file: ${SONOVECT_ENV_FILE:-.env}
   environment:
     SONOVECT_LAYOUT: external
     SONOVECT_BACKEND: speech
     SONOVECT_DATA_DIR: /data
     SONOVECT_PROVIDER_URL: ${SONOVECT_PROVIDER_URL:-http://speech-provider:8080}
-  volumes: [jobs:/data]
+  volumes: ['jobs:/data']
   networks: [processing]
   restart: unless-stopped
   init: true
@@ -35,8 +38,8 @@ services:
       retries: 3
   worker:
     <<: *core
-    image: ${SONOVECT_WORKER_IMAGE:-sonovect-worker:0.3.0}
-    build: {context: .., target: media-worker}
+    image: ${SONOVECT_WORKER_IMAGE:-sonovect-worker:${SONOVECT_VERSION:-0.5.0}}
+    build: {context: .., target: media-worker, args: *build_args}
     command: [sonovect-worker]
     stop_grace_period: 90s
     healthcheck:

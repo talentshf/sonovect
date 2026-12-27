@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.5.0 — Unreleased / 未发布
+
+- Explicit MCP input policy, shared file checks and bounded batch uploads; CLI and MCP recovery receipts and local diagnostics. No job schema or default permission expansion. [Migration and limitations](docs/release-v0.5.0.md).
+- MCP 显式输入策略、单文件与批量共用预检和上传、客户端诊断及任务恢复回执。保留原任务合同，不自动扩大权限。可选显卡调度接口默认不启用。
+
 ## 0.4.1 — 2026-11-15
 
 - Refresh compatible certificate, upload-parser, validation and CLI dependency patches across maintained runtime locks; keep model-framework and protocol major versions at their qualified baseline.

@@ -10,7 +10,7 @@
   "audience": "agent-consumer",
   "dependencies": [
     "A configured Sonovect MCP connection or Sonovect CLI with an authorized service URL and token",
-    "Deployment-owned readable input directories; model assets and credentials are separate"
+    "Host-authorized local media; seekable FFprobe for host mode; optional restricted root; model assets and credentials are separate"
   ],
   "platforms": {
     "codex": {

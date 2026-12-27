@@ -9,6 +9,15 @@ from sonovect.results import acoustic_result, as_srt, native_result, speech_resu
 
 
 class ResultContractTests(unittest.TestCase):
+    def test_exporter_matches_checked_in_contracts(self):
+        from tempfile import TemporaryDirectory
+        from scripts.export_contracts import generate
+        with TemporaryDirectory() as directory:
+            generate(directory)
+            for path in Path(directory).glob("*.json"):
+                expected = Path(__file__).parents[1] / "contracts" / path.name
+                self.assertEqual(path.read_bytes(), expected.read_bytes(), path.name)
+
     def test_native_speech_fields_are_lossless_and_extras_are_separate(self):
         source = {"key": "/private/input.wav", "text": "你好。Hello!",
                   "timestamp": [[120, 420], [450, 900]],

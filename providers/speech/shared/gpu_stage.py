@@ -1,5 +1,6 @@
 """Local GPU memory measurement and PyTorch allocator limit."""
 import time
+import os
 
 class GPUStage:
     def __init__(self, consumer, budget_mib, reserve_mib=1024):
@@ -38,5 +39,5 @@ class GPUStage:
 
     def status(self):
         return dict(consumer=self.consumer, budget_mib=self.budget_mib, reserve_mib=self.reserve_mib,
-                    admission_authority="local-worker", allocator_limit="pytorch-only",
+                    admission_authority="shared-scheduler" if os.getenv("SONOVECT_GPU_ADMISSION") else "local-worker", allocator_limit="pytorch-only",
                     last_stage=self.last)

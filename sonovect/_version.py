@@ -1,2 +1,2 @@
 """Canonical application version shared by core and model images."""
-VERSION = "0.4.1"
+VERSION = "0.5.0"

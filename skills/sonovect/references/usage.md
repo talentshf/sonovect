@@ -2,7 +2,7 @@
 
 ## 接入
 
-客户端通过 `SONOVECT_URL` 选择服务；认证二选一：`SONOVECT_TOKEN` 或仅含令牌的 `SONOVECT_TOKEN_FILE`。由部署者提供，不搜索其他应用凭据，不将真实值写入示例。MCP 使用标准输入输出，其文件根由 `SONOVECT_MCP_INPUT_ROOT` 限定。
+客户端通过 `SONOVECT_URL` 选择服务；认证二选一：`SONOVECT_TOKEN` 或仅含令牌的 `SONOVECT_TOKEN_FILE`。由部署者提供，不搜索其他应用凭据，不将真实值写入示例。MCP 使用标准输入输出，`SONOVECT_MCP_INPUT_MODE` 由接入端选择；只有 `SONOVECT_MCP_INPUT_ROOT` 时保留目录隔离。用 `sonovect_diagnostics` 看实际进程，不能以就绪替代授权。
 
 先查能力，关注 `sound_analysis`、`voice_analysis`、`voice_backend`、`voice_measurements`、输入限制及 `options_schema`。能力不可用时说明部署缺口，不静默忽略任务开关。
 
@@ -16,7 +16,7 @@
 
 ## MCP
 
-将以下参数传给 `sonovect_submit`，路径替换为用户已指定且位于允许目录内的文件：
+将以下参数传给 `sonovect_submit`，路径替换为本次已授权且对 MCP 进程可见的文件：
 
 ```json
 {"paths":["/allowed-input/clip.mp4"],"speakers":true,"analyze_sound":true,"analyze_voice":false,"measure_voice":true,"audio_track":0}
@@ -52,7 +52,7 @@ sonovect export JOB_ID new-result-directory
 
 `--speakers` 请求说话人计算，`--timestamps word` 请求词级对齐，默认都关闭；`--language English` 指定语言提示；`--hotword Sonovect` 可重复。三个附加开关互不隐式开启，安装模型不等于每次运行。
 
-需要取消或明确重跑时用 `sonovect cancel JOB_ID` / `sonovect retry JOB_ID`。过期输入无法重跑，需要重新提供原文件。重试保留已经完成的来源及阶段，只补未完成处理；尝试历史通过 `layer=attempts` 读取。模型若已调整，补做阶段使用当前明确配置。
+需要取消或明确重跑时用 `sonovect cancel JOB_ID` / `sonovect retry JOB_ID`。过期输入无法重跑，只有明确的新处理请求才使用新键。重试保留已经完成的来源及阶段，只补未完成处理；尝试历史通过 `layer=attempts` 读取。模型若已调整，补做阶段使用当前明确配置。
 
 ## 输出
 
@@ -97,3 +97,11 @@ MCP 参数对应 `translate_to`、`translation_context`、`alignment_text`、`cl
 OpenAI（开放接口）使用 `/v1/realtime?intent=transcription`，24kHz单声道原始16位音频。已配置神经语音检测时可自动判断停顿；否则或客户端主动选择时用 `input_audio_buffer.commit`。定稿前的增量是已提交录音段的识别结果，不保证说话未结束时逐字出草稿。
 
 Deepgram（语音接口协议）使用 `/v1/listen`，文件支持原始上传及独立声道；实时只提供定稿，支持自动停顿或显式 `Finalize`，不提供虚构的可信度。FunASR（语音工具包）使用 `/v1/funasr` 的离线原始音频协议；不冒充在线两遍模型。Home Assistant（家庭自动化平台）通过可选 Wyoming（本地语音设备协议）桥接；声音分类软件用 Hugging Face（模型平台）标准音频分类客户端。原生 STT（语音转文字）配置与智能体工具共用能力，但不会让代理自动获得重配、下载或部署权限。
+
+## 恢复同一请求
+
+`sonovect transcribe FILE --idempotency-key OPERATION --error-json`，长任务优先 `sonovect submit FILE --idempotency-key OPERATION --error-json`。成功输出不变。失败读标准错误最后一行 JSON；MCP 为工具失败中的 JSON 文本。按 `stage`、`code`、`accepted`、`job_id`、`next_action` 处理，批次 `index` 从 1 开始。
+
+- 有编号先核对会话归属，再 `sonovect status JOB_ID`，成功用 `sonovect result JOB_ID --format text`。排队时等待，部分成功保留已完成项；失败、取消不自动重跑。
+- `accepted=null` 时找原回执；没有按键查询接口。只在原服务支持去重、原键、字节、选项、顺序、目标和授权完整保留时，才由宿主按同键恢复一次。原附件不能替代转码字节。409 不换键；过期说明限制。独立新请求使用新操作键。
+- `queue_full` 且明确未受理时按 `retry_after` 在预算内退避。配置、权限、认证、媒体错误或状态未知不走备用服务。只有确认提交前不可达且原本就有内容、供应方和费用授权时，宿主才可考虑备用；工具不代为切换。

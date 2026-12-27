@@ -31,9 +31,15 @@ class AnalysisTests(unittest.TestCase):
     def test_client_sends_explicit_independent_measurement_option(self):
         bodies=[]
         def handle(request):
-            bodies.append(request.read());return httpx.Response(202,json={"id":"test"})
+            if request.url.path == "/v1/capabilities":
+                return httpx.Response(200, json={"max_files": 1, "max_upload_bytes": 4096})
+            bodies.append(request.read());return httpx.Response(202,json={"id":"a"*32,"status":"queued"})
         with TemporaryDirectory() as tmp:
-            audio=Path(tmp)/"a.wav";audio.write_bytes(b"audio")
+            import wave
+            audio = Path(tmp) / "a.wav"
+            with wave.open(str(audio), "wb") as stream:
+                stream.setparams((1, 2, 16000, 0, "NONE", ""))
+                stream.writeframes(bytes(3200))
             client=Client(token="test",transport=httpx.MockTransport(handle))
             try:
                 client.submit([audio]);client.submit([audio],Options(measure_voice=True))

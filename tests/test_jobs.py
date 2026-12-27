@@ -186,11 +186,11 @@ class JobTests(unittest.TestCase):
             calls.append((request.method,request.url.path))
             if request.url.path.endswith('/events'):
                 return httpx.Response(200,headers={"content-type":"text/event-stream"},text='data: {"type":"job.succeeded"}\n\n')
-            return httpx.Response(200,json={"status":"queued" if len(calls)==1 else "succeeded"})
+            return httpx.Response(200,json={"id":"a"*32,"status":"queued" if len(calls)==1 else "succeeded"})
         client=Client(token="test-secret-only",transport=httpx.MockTransport(handle))
         try:
-            self.assertEqual(client.wait("test")["status"],"succeeded")
-            self.assertEqual(calls,[("GET","/v1/jobs/test"),("GET","/v1/jobs/test/events"),("GET","/v1/jobs/test")])
+            self.assertEqual(client.wait("a"*32)["status"],"succeeded")
+            self.assertEqual(calls,[("GET", "/v1/jobs/" + "a" * 32 + suffix) for suffix in ("", "/events", "")])
             for timeout in (0,float("nan"),-1):
                 with self.assertRaises(ValueError):client.wait("test",timeout=timeout)
         finally:client.close()

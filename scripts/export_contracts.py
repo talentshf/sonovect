@@ -22,6 +22,17 @@ def generate(directory):
                   "readiness.schema.json": Report.model_json_schema(by_alias=True),
                   "readiness-summary.schema.json": Summary.model_json_schema(),
                   "realtime-start.schema.json": Start.model_json_schema()}
+    # Some supported FastAPI builds also emit the legacy OpenAPI 3.0
+    # binary hint on these 3.1 UploadFile schemas. Preserve the v1 spelling.
+    schemas = values["openapi-v1.json"]["components"]["schemas"]
+    for name, schema in schemas.items():
+        if not name.startswith("Body_"):
+            continue
+        properties = schema.get("properties", {})
+        for field in (properties.get("file", {}), properties.get("files", {}).get("items", {})):
+            if (field.get("type") == "string" and field.get("contentMediaType") == "application/octet-stream"
+                    and field.get("format") == "binary"):
+                del field["format"]
     for name, model in (("funasr-result", Transcript), ("audio-analysis", Analysis)):
         schema = model.model_json_schema()
         values[name + ".schema.json"] = {

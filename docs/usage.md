@@ -1,6 +1,6 @@
 # Usage
 
-Sonovect v0.3.0. Configure a service endpoint and one authentication method (`SONOVECT_TOKEN` or `SONOVECT_TOKEN_FILE`); the latter contains only the token. No client implicitly reads a deployment environment file. Query `sonovect capabilities` before requesting optional features.
+Sonovect v0.5.0. Configure a service endpoint and one authentication method (`SONOVECT_TOKEN` or `SONOVECT_TOKEN_FILE`); the latter contains only the token. No client implicitly reads a deployment environment file. Query `sonovect capabilities` before requesting optional features.
 
 | Option | Default | Meaning |
 | --- | --- | --- |
@@ -75,3 +75,5 @@ HF classification includes speech and all other AudioSet classes, unlike filtere
 Independent channel mode handles up to8 channels. Each channel gets its own source key, transcript, original clock and channel index. Channels are not speaker identities. Readable subtitle cues use actual aligned word boundaries when available; supported source segment boundaries are the fallback. Translated subtitles retain source segment times and have no target-word timing.
 
 For a local translation model sharing the speech GPU, set `SONOVECT_TRANSLATION_URL` to the speech coordinator `/translation/v1` and `TRANSLATION_BACKEND_URL` to the actual text service `/v1`. The coordinator serializes GPU work and confirms its own speech/sound models are released before translation. Independent external compute can use the direct standard upstream.
+
+Check `sonovect doctor` or the running `sonovect_diagnostics` tool before troubleshooting file admission. `--error-json` reports failures on stderr. Keep the original job ID even on 408 or 503; see [recovery](release-v0.5.0.md).
