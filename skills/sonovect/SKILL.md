@@ -30,7 +30,7 @@ description: 使用已配置的 Sonovect 服务转写本地音频或视频音轨
 
 ## 就绪诊断
 
-0.5.0：`sonovect_diagnostics` 查看运行中 MCP 的版本、输入策略、探测条件和服务状态。`sonovect doctor` 仅代表当前命令行环境。接入端选择 `host`（逐次核验授权或已隔离专用账户，需支持 fd 的 FFprobe）、`restricted`（旧根目录继续有效）或 `disabled`（未配置时也关闭上传）。工具不能切换授权。
+在 0.5.1 中，`sonovect_diagnostics` 查看运行中 MCP 的版本、输入策略、探测条件和服务状态。`sonovect doctor` 仅代表当前命令行环境。接入端选择 `host`（逐次核验授权或已隔离专用账户，需支持 fd 的 FFprobe）、`restricted`（旧根目录继续有效）或 `disabled`（未配置时也关闭上传）。工具不能切换授权。
 
 使用只读 `sonovect_ready` 或 `sonovect ready --details` 读取组件状态。未就绪说明具体错误码，不自动重提任务或重启服务；能力查询不等于运行就绪。详见[使用流程](references/usage.md)。
 
