@@ -2,12 +2,12 @@
 services:
   wyoming:
     profiles: [wyoming]
-    image: sonovect-wyoming:${SONOVECT_VERSION:-0.5.0}
+    image: sonovect-wyoming:${SONOVECT_VERSION:-0.5.1}
     build:
       context: ..
       dockerfile: deploy/Dockerfile.wyoming
       args:
-        CORE_BASE: sonovect:${SONOVECT_VERSION:-0.5.0}
+        CORE_BASE: sonovect:${SONOVECT_VERSION:-0.5.1}
     restart: unless-stopped
     init: true
     read_only: true

@@ -40,4 +40,4 @@ Audio-input Chat Completions currently supports one user message containing one 
 
 短语音直接响应，长任务按同一任务号等待事件或查询，流式输出返回真实完成的片段。主动完成回调必须配置接收方和允许域名，不能把已有回调能力当成已经唤醒智能体。所有支持范围以本次部署的能力查询为准；未实现的厂商选项明确拒绝。
 
-[中文用法](usage.zh-CN.md) · [完整配置](configuration.zh-CN.md) · [智能体接入](agent-setup.zh-CN.md) · [当前版本范围](release-v0.5.0.md)
+[中文用法](usage.zh-CN.md) · [完整配置](configuration.zh-CN.md) · [智能体接入](agent-setup.zh-CN.md) · [当前版本范围](release-v0.5.1.md)

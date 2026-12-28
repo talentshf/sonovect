@@ -2,7 +2,7 @@
 
 Standard file transcription uses `SONOVECT_SERVED_MODEL` (optional explicit model ID; otherwise the configured engine's default) and `SONOVECT_SYNC_TIMEOUT` (default 120 seconds). A wait timeout preserves the task and returns its ID in `X-Sonovect-Job-ID`. Qwen defaults to 1800 idle seconds; optional alignment loads only when requested or needed for speaker attribution.
 
-Sonovect v0.5.0. Deployment selects components; jobs select execution. Jobs default to speech only. Setup writes a new mode-0600 configuration with a random token, never prints the token, and refuses overwrites.
+Sonovect v0.5.1. Deployment selects components; jobs select execution. Jobs default to speech only. Setup writes a new mode-0600 configuration with a random token, never prints the token, and refuses overwrites.
 
 ## Recommended choices
 

@@ -2,7 +2,12 @@
 
 ## Unreleased
 
-## 0.5.0 — Unreleased / 未发布
+## 0.5.1
+
+- Recheck model file contents on every verification. A rewrite can keep the same length and timestamps, so metadata alone cannot establish that the file is unchanged. Repeated checks of large models may take longer.
+- 每次校验都重新读取模型文件。修复同长度改写且时间戳未变时可能沿用旧结果的问题。反复校验大模型可能需要更长时间。
+
+## 0.5.0 — 2026-12-27
 
 - Explicit MCP input policy, shared file checks and bounded batch uploads; CLI and MCP recovery receipts and local diagnostics. No job schema or default permission expansion. [Migration and limitations](docs/release-v0.5.0.md).
 - MCP 显式输入策略、单文件与批量共用预检和上传、客户端诊断及任务恢复回执。保留原任务合同，不自动扩大权限。可选显卡调度接口默认不启用。

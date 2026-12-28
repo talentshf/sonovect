@@ -3,7 +3,7 @@
   "info": {
     "title": "Sonovect",
     "description": "Self-hosted ASR for audio and video soundtracks, FunASR speech results and separate sound analysis.",
-    "version": "0.5.0"
+    "version": "0.5.1"
   },
   "paths": {
     "/health": {

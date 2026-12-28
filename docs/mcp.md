@@ -1,6 +1,6 @@
 # MCP integration
 
-Product version **0.5.0**; maintained dependency lock **MCP Python SDK 2.3.0**. The server runs with `sonovect-mcp` over stdio and calls the same `/v1` HTTP task service. For executable configuration, authentication, skill installation and a complete example, use [agent setup](agent-setup.md) / [中文接入指南](agent-setup.zh-CN.md).
+Product version **0.5.1**; maintained dependency lock **MCP Python SDK 2.3.0**. The server runs with `sonovect-mcp` over stdio and calls the same `/v1` HTTP task service. For executable configuration, authentication, skill installation and a complete example, use [agent setup](agent-setup.md) / [中文接入指南](agent-setup.zh-CN.md).
 
 Use native secure settings for the executable, `SONOVECT_URL` and one of `SONOVECT_TOKEN` or `SONOVECT_TOKEN_FILE`. The process reads its connection policy at startup: no settings means no local uploads, an existing valid root remains restricted, and `host` requires explicit authorization, no root and seekable FFprobe. See [migration](agent-setup.md#2-register-the-mcp-server) before enabling host access. Tool arguments cannot change this policy. / 进程启动时读取连接策略；未配置时关闭本地提交，原有目录继续受限。启用 `host` 前须验证宿主授权与探测条件，不能通过工具参数自行授权。
 

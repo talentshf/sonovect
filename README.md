@@ -3,7 +3,7 @@
 
 [中文](README.zh-CN.md) · [Connect an application](docs/connections.md) · [Deployment](deploy/README.md) · [Agent setup](docs/agent-setup.md) · [Measured quality](docs/quality.md)
 
-[![Checks](https://github.com/talentshf/sonovect/actions/workflows/checks.yml/badge.svg)](https://github.com/talentshf/sonovect/actions/workflows/checks.yml) · [Apache-2.0](LICENSE) · Python 3.12+ · [0.5.0 source & migration](docs/release-v0.5.0.md)
+[![Checks](https://github.com/talentshf/sonovect/actions/workflows/checks.yml/badge.svg)](https://github.com/talentshf/sonovect/actions/workflows/checks.yml) · [Apache-2.0](LICENSE) · Python 3.12+ · [0.5.1 source & migration](docs/release-v0.5.1.md)
 
 # Your speech processing service, connected your way
 

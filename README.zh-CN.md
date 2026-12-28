@@ -3,7 +3,7 @@
 
 [English](README.md) · [接入清单](docs/connections.md#中文接入清单) · [部署](deploy/README.md) · [智能体接入](docs/agent-setup.zh-CN.md) · [测试参考](docs/quality.zh-CN.md)
 
-[![Checks](https://github.com/talentshf/sonovect/actions/workflows/checks.yml/badge.svg)](https://github.com/talentshf/sonovect/actions/workflows/checks.yml) · [Apache-2.0](LICENSE) · Python 3.12+ · [0.5.0 源码与迁移](docs/release-v0.5.0.md)
+[![Checks](https://github.com/talentshf/sonovect/actions/workflows/checks.yml/badge.svg)](https://github.com/talentshf/sonovect/actions/workflows/checks.yml) · [Apache-2.0](LICENSE) · Python 3.12+ · [0.5.1 源码与迁移](docs/release-v0.5.1.md)
 
 # 自己的语音处理服务，多种标准方式接入
 
